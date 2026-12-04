@@ -161,6 +161,9 @@ jobs:
       - validate
       - pipeline-success
     if: >-
+      !cancelled() &&
+      needs.pipeline-success.result == 'success' &&
+      needs.validate.result == 'success' &&
       needs.detect.outputs.deploy_matrix != '[]' &&
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
