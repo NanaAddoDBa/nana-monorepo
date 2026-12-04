@@ -2861,80 +2861,27 @@ details p {
 .invitation-closing .text-button {
 	margin-top: 24px;
 }
-.union-composition {
-	margin: 50px auto 54px;
-	max-width: 560px;
+.invitation-journey .invitation-artwork-panel {
+	padding: 38px 0 64px;
+	scroll-margin-top: 85px;
 }
-.union-composition > .eyebrow {
-	color: var(--copper);
-	letter-spacing: 0.3em;
-	margin-bottom: 30px;
+.family-invitation-artwork {
+	display: block;
+	width: 100%;
+	height: auto;
 }
-.invitation-letter .union-names {
+.family-invitation-controls {
 	display: grid;
-	grid-template-columns: 1fr 70px 1fr;
-	grid-template-rows: auto 48px auto;
-	gap: 0;
+	justify-items: center;
+	gap: 24px;
+	padding: 24px 38px 0;
+}
+.invitation-artwork-link {
+	min-height: 44px;
+	display: inline-flex;
 	align-items: center;
-	transform: rotate(-6deg);
-	padding: 12px 0 18px;
-}
-.union-groom {
-	grid-column: 1 / 4;
-	grid-row: 1;
-	justify-self: start;
-	text-align: left;
-}
-.union-bride {
-	grid-column: 1 / 4;
-	grid-row: 3;
-	justify-self: end;
-	text-align: right;
-}
-.union-names .union-given {
-	display: block;
-	font-size: clamp(42px, 5.2vw, 66px);
-	color: var(--chocolate);
-	line-height: 1.15;
-	white-space: nowrap;
-}
-.union-names .union-surname {
-	display: block;
-	font-size: 15px;
-	letter-spacing: 0.22em;
-	line-height: 1.5;
-	margin-top: 10px;
-}
-.union-groom .union-surname {
-	padding-left: 32px;
-}
-.union-bride .union-surname {
-	padding-right: 22px;
-}
-.union-names .union-ampersand {
-	grid-column: 2;
-	grid-row: 2;
-	font-size: 76px;
-	line-height: 1;
-	color: var(--copper);
-	justify-self: center;
-	position: relative;
-}
-.union-ampersand::before,
-.union-ampersand::after {
-	content: "";
-	position: absolute;
-	height: 1px;
-	width: 62px;
-	background: var(--gold);
-	opacity: 0.55;
-	top: 54%;
-}
-.union-ampersand::before {
-	right: calc(100% + 17px);
-}
-.union-ampersand::after {
-	left: calc(100% + 17px);
+	gap: 10px;
+	font-size: 14px;
 }
 
 @media (max-width: 760px) {
@@ -3023,32 +2970,18 @@ details p {
 	.story-line br {
 		display: none;
 	}
-	.union-composition {
-		margin: 36px -4px 42px;
+	.invitation-journey .invitation-artwork-panel {
+		padding: 24px 0 48px;
 	}
-	.union-composition > .eyebrow {
-		letter-spacing: 0.2em;
-		font-size: 9px;
+	.family-invitation-controls {
+		gap: 18px;
+		padding: 16px 18px 0;
 	}
-	.invitation-letter .union-names {
-		grid-template-columns: 1fr 50px 1fr;
-		grid-template-rows: auto 50px auto;
-		gap: 0;
+	.family-invitation-controls .resource-actions {
+		width: 100%;
 	}
-	.union-names .union-given {
-		font-size: clamp(34px, 10.1vw, 54px);
-	}
-	.union-names .union-surname {
-		font-size: 12px;
-		letter-spacing: 0.18em;
-		margin-top: 6px;
-	}
-	.union-names .union-ampersand {
-		font-size: 62px;
-	}
-	.union-ampersand::before,
-	.union-ampersand::after {
-		width: 36px;
+	.family-invitation-controls .resource-actions > * {
+		flex: 1 1 220px;
 	}
 	.venue-inline .resource-actions {
 		grid-template-columns: 1fr;

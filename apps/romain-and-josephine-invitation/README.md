@@ -59,7 +59,9 @@ the tab pauses audio; returning resumes it when sound remains enabled.
 The six selected photographs and supplied media retain their exact bytes.
 `asset-integrity.json` records their SHA-256 values and is checked before each
 build. Any intentional asset replacement requires updating that manifest after
-review. Photo framing is controlled with CSS.
+review. Photo framing is controlled with CSS. The formal family invitation uses the
+supplied portrait artwork intact, with a full-size view and working calendar
+and venue controls beneath it.
 
 ## RSVP and event details
 
