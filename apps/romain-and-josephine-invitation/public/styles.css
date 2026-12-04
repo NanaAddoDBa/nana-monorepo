@@ -2861,27 +2861,104 @@ details p {
 .invitation-closing .text-button {
 	margin-top: 24px;
 }
-.invitation-journey .invitation-artwork-panel {
-	padding: 38px 0 64px;
+.invitation-journey .family-invitation {
+	padding: 54px 40px 58px;
 	scroll-margin-top: 85px;
 }
-.family-invitation-artwork {
-	display: block;
-	width: 100%;
-	height: auto;
+.family-request {
+	max-width: 560px;
+	margin: 0 auto;
+	font-size: 21px;
+	line-height: 1.65;
 }
-.family-invitation-controls {
+.family-request > span {
+	display: block;
+}
+.family-hosts {
+	color: var(--copper);
+}
+.family-names {
 	display: grid;
 	justify-items: center;
-	gap: 24px;
-	padding: 24px 38px 0;
+	margin: 38px 0 32px;
 }
-.invitation-artwork-link {
-	min-height: 44px;
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-	font-size: 14px;
+.family-name-group {
+	display: grid;
+	justify-items: center;
+	gap: 8px;
+}
+.family-pre-name {
+	font-style: italic;
+	font-size: 24px;
+	line-height: 1.1;
+	margin-bottom: 2px;
+}
+.family-given-name {
+	font-size: clamp(52px, 7.4vw, 88px);
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.035em;
+	text-transform: uppercase;
+}
+.family-surname {
+	font-size: 13px;
+	line-height: 1.5;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+}
+.family-names .family-ampersand {
+	font-size: 96px;
+	line-height: 0.95;
+	color: var(--copper);
+	padding-block: 4px 8px;
+}
+.family-ornament {
+	width: 160px;
+	height: 34px;
+	margin: 0 auto 30px;
+	background: var(--gold);
+	mask: url("assets/reference/fe7e5da1d8cf10406b28c71dd72446f9.svg") center /
+		contain no-repeat;
+}
+.family-event-date {
+	font-size: clamp(23px, 3.4vw, 30px);
+	line-height: 1.4;
+}
+.family-event-time {
+	margin: 16px auto 22px;
+	color: var(--copper);
+	font-size: 37px;
+	font-style: italic;
+	line-height: 1.3;
+}
+.family-event-time span {
+	font-size: 13px;
+	font-style: normal;
+	letter-spacing: 0.12em;
+}
+.family-event-venue {
+	font-size: clamp(23px, 3.4vw, 30px);
+	line-height: 1.4;
+}
+.family-event-location {
+	margin-top: 8px;
+	color: var(--muted);
+	font-size: 17px;
+}
+.family-actions {
+	margin-top: 32px;
+}
+.invitation-letter .family-blessing {
+	max-width: 510px;
+	margin: 44px auto 0;
+	padding-top: 28px;
+	border-top: 1px solid #b48b4e55;
+	font-size: 23px;
+	line-height: 1.5;
+}
+.invitation-letter .family-blessing cite {
+	margin-top: 12px;
+	font-size: 17px;
 }
 
 @media (max-width: 760px) {
@@ -2970,18 +3047,42 @@ details p {
 	.story-line br {
 		display: none;
 	}
-	.invitation-journey .invitation-artwork-panel {
-		padding: 24px 0 48px;
+	.invitation-journey .family-invitation {
+		padding: 34px 20px 46px;
 	}
-	.family-invitation-controls {
-		gap: 18px;
-		padding: 16px 18px 0;
+	.family-request {
+		font-size: 18px;
+		line-height: 1.55;
 	}
-	.family-invitation-controls .resource-actions {
-		width: 100%;
+	.family-hosts {
+		margin-bottom: 8px;
 	}
-	.family-invitation-controls .resource-actions > * {
+	.family-names {
+		margin: 30px 0 28px;
+	}
+	.family-pre-name {
+		font-size: 22px;
+	}
+	.family-given-name {
+		font-size: clamp(42px, 12.2vw, 75px);
+	}
+	.family-surname {
+		font-size: 11px;
+		letter-spacing: 0.18em;
+	}
+	.family-names .family-ampersand {
+		font-size: 80px;
+	}
+	.family-event-date,
+	.family-event-venue {
+		font-size: 24px;
+	}
+	.family-actions > * {
 		flex: 1 1 220px;
+	}
+	.invitation-letter .family-blessing {
+		margin-top: 34px;
+		font-size: 21px;
 	}
 	.venue-inline .resource-actions {
 		grid-template-columns: 1fr;
