@@ -15,11 +15,13 @@ const envelopeHome = document.createComment("Envelope position");
 envelope.before(envelopeHome);
 const wait = (milliseconds) =>
 	new Promise((resolve) => setTimeout(resolve, milliseconds));
-const dwell = 8000;
+const envelopeDuration = 2000;
+const introductionDwell = 3000;
+const dwell = 5000;
 let current = 0;
 let transitioning = false;
 let transitionVersion = 0;
-let autoPlaying = false;
+let autoPlaying = !reduceMotion.matches;
 let autoTimer;
 let startedAt = 0;
 let remaining = dwell;
@@ -38,16 +40,21 @@ function updatePlayControl() {
 		? "Pause story"
 		: "Play story";
 }
-function startTimer(delay = dwell) {
+function startTimer(delay = current === 1 ? introductionDwell : dwell) {
 	stopTimer();
 	remaining = delay;
 	if (
 		!autoPlaying ||
-		!inStory() ||
+		current === 5 ||
+		transitioning ||
 		document.hidden ||
 		document.querySelector("dialog[open]")
 	)
 		return;
+	if (current === 0) {
+		openEnvelope({ historyMode: "replace" });
+		return;
+	}
 	startedAt = performance.now();
 	autoTimer = setTimeout(
 		() => goToScene(current + 1, { historyMode: "replace" }),
@@ -58,7 +65,7 @@ function updateNavigation() {
 	envelope.disabled = transitioning || current !== 0;
 	document.querySelector(".keepsake-details").disabled = transitioning;
 	playButton.disabled = transitioning;
-	playButton.hidden = !inStory();
+	playButton.hidden = current === 5;
 	navigation.hidden = !inStory();
 	document
 		.querySelectorAll("[data-next]")
@@ -116,7 +123,7 @@ function activateScene(target, historyMode = "push") {
 	});
 	current = target;
 	if (current !== 1) document.body.classList.remove("paper-unfolded");
-	if (!inStory()) autoPlaying = false;
+	if (current === 5) autoPlaying = false;
 	const heading = scenes[current].querySelector("h1,h2");
 	heading.setAttribute("tabindex", "-1");
 	heading.focus({ preventScroll: true });
@@ -152,17 +159,17 @@ async function goToScene(target, options = {}) {
 	updateNavigation();
 	startTimer();
 }
-envelope.addEventListener("click", async () => {
+async function openEnvelope(options = {}) {
 	if (transitioning || current !== 0) return;
 	const version = ++transitionVersion;
 	transitioning = true;
 	stopTimer();
 	updateNavigation();
 	document.body.classList.add("opening-envelope");
-	if (!reduceMotion.matches) await wait(2100);
+	if (!reduceMotion.matches) await wait(envelopeDuration);
 	if (version !== transitionVersion) return;
 	const before = envelope.getBoundingClientRect();
-	activateScene(1);
+	activateScene(1, options.historyMode || "push");
 	if (!reduceMotion.matches) {
 		const after = envelope.getBoundingClientRect();
 		envelope.animate(
@@ -175,16 +182,16 @@ envelope.addEventListener("click", async () => {
 			],
 			{ duration: 900, easing: "cubic-bezier(.22,.7,.25,1)" },
 		);
-		await wait(2800);
 	}
 	if (version !== transitionVersion) return;
 	transitioning = false;
 	updateNavigation();
-});
+	startTimer();
+}
+envelope.addEventListener("click", () => openEnvelope());
 document.querySelectorAll("[data-next]").forEach((button) =>
 	button.addEventListener("click", () => {
 		if (transitioning) return;
-		if (current === 1) autoPlaying = !reduceMotion.matches;
 		goToScene(current + 1);
 	}),
 );
@@ -196,10 +203,11 @@ document
 	.addEventListener("click", () => goToScene(current + 1));
 document.querySelector("[data-replay]").addEventListener("click", () => {
 	invitationScrollTop = 0;
-	goToScene(0, { pause: true });
+	autoPlaying = !reduceMotion.matches;
+	goToScene(0);
 });
 playButton.addEventListener("click", () => {
-	if (transitioning || !inStory()) return;
+	if (transitioning || current === 5) return;
 	autoPlaying = !autoPlaying;
 	updatePlayControl();
 	if (autoPlaying) startTimer();
@@ -291,6 +299,54 @@ document.querySelector("#theatre").addEventListener(
 	},
 	{ passive: true },
 );
+const interactiveTarget =
+	"button,a,input,textarea,select,label,summary,dialog,[role='button'],[contenteditable='true']";
+let pageTap;
+document.addEventListener("pointerdown", (event) => {
+	pageTap =
+		event.isPrimary &&
+		event.button === 0 &&
+		!transitioning &&
+		!event.target.closest(interactiveTarget) &&
+		!document.querySelector("dialog[open]")
+			? {
+					x: event.clientX,
+					y: event.clientY,
+					scene: current,
+					scrollTop: scenes[current].scrollTop,
+					startedAt: performance.now(),
+				}
+			: null;
+});
+document.addEventListener("pointercancel", () => (pageTap = null));
+document.addEventListener("pointerup", (event) => {
+	const tap = pageTap;
+	pageTap = null;
+	if (
+		!tap ||
+		!event.isPrimary ||
+		transitioning ||
+		tap.scene !== current ||
+		event.target.closest(interactiveTarget) ||
+		Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > 12 ||
+		Math.abs(scenes[current].scrollTop - tap.scrollTop) > 8 ||
+		performance.now() - tap.startedAt > 700 ||
+		window.getSelection()?.toString()
+	)
+		return;
+	if (current === 0) openEnvelope();
+	else if (current < 5) goToScene(current + 1);
+	else {
+		const pageTop = scenes[5].getBoundingClientRect().top;
+		const nextSection = [
+			...scenes[5].querySelectorAll("[data-section]"),
+		].find((section) => section.getBoundingClientRect().top > pageTop + 48);
+		nextSection?.scrollIntoView({
+			behavior: reduceMotion.matches ? "instant" : "smooth",
+			block: "start",
+		});
+	}
+});
 function updateReadingProgress() {
 	const page = scenes[5];
 	const available = page.scrollHeight - page.clientHeight;
@@ -631,4 +687,5 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 sizeDust();
 resumeDust();
+startTimer();
 if (!soundButton.disabled && !document.hidden) setSound(true);

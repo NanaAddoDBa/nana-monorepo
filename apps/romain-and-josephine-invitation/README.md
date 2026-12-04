@@ -5,9 +5,13 @@ celebrating on Saturday, January 9th, 2027 at 8:00 AM GMT at Teshie Camp Appiah
 Mess, Teshie, Accra, Ghana.
 
 One continuous journey connects the envelope reveal, love story, families,
-countdown, programme and RSVP. The story advances every eight seconds with
-manual navigation and pause controls. Reduced-motion preferences disable
-automatic advancement and animation.
+countdown, programme and RSVP. The envelope opens automatically over two seconds,
+the save-the-date scene holds for three seconds, and each story chapter advances
+after five seconds. Manual navigation and pause controls remain available.
+Tapping a photo, text or empty space advances to the next scene or invitation
+section; controls, forms, scrolling and text selection retain their own behavior.
+The final invitation stays available for reading and responding. Reduced-motion
+preferences disable automatic advancement and animation.
 
 ## Development
 

@@ -26,7 +26,7 @@
 	--copper: #ac4c20;
 	--gold: #b48b4e;
 	--muted: #876a50;
-	--duration: 8000ms;
+	--duration: 5000ms;
 }
 * {
 	box-sizing: border-box;
@@ -358,7 +358,7 @@ img {
 	line-height: 0.65;
 }
 .opening-envelope .opening-letter {
-	animation: textured-paper-rise 1.4s 0.65s cubic-bezier(0.22, 0.6, 0.35, 1)
+	animation: textured-paper-rise 1.35s 0.65s cubic-bezier(0.22, 0.6, 0.35, 1)
 		forwards;
 }
 @keyframes textured-paper-rise {
@@ -1957,7 +1957,7 @@ details p {
 	height: auto;
 }
 .active .keepsake-bouquet {
-	animation: flower-arrive 0.9s calc(var(--heart-start) + 2.55s) ease-out both;
+	animation: flower-arrive 0.6s calc(var(--heart-start) + 0.35s) ease-out both;
 }
 .keepsake-flower {
 	position: absolute;
@@ -2071,11 +2071,12 @@ details p {
 }
 .keepsake-details {
 	position: absolute;
-	top: 74%;
-	left: 67%;
-	width: 28%;
+	top: 70%;
+	left: 60%;
+	width: 36%;
+	z-index: 4;
 	aspect-ratio: 1;
-	background: linear-gradient(140deg, #a54f25, #703012);
+	background: linear-gradient(140deg, #bb5a27, #783013);
 	border: max(4px, 1.3cqw) solid #dcb987;
 	border-radius: 50%;
 	box-shadow: 5px 8px 12px #48221126;
@@ -2092,12 +2093,12 @@ details p {
 }
 .keepsake-details > span {
 	font:
-		2.5cqw Arial,
+		3cqw Arial,
 		sans-serif;
 	letter-spacing: 0.04em;
 }
 .keepsake-details strong {
-	font-size: 7.8cqw;
+	font-size: 10cqw;
 	font-weight: 400;
 	line-height: 1.15;
 }
@@ -2116,16 +2117,16 @@ details p {
 	animation: none;
 }
 .active .keepsake-heart-outline path {
-	animation: draw-keepsake-heart 1.65s var(--heart-start) ease-in-out both;
+	animation: draw-keepsake-heart 0.8s var(--heart-start) ease-in-out both;
 }
 .active .keepsake-heart::before {
-	animation: keepsake-ink 0.6s calc(var(--heart-start) + 1.5s) ease-out both;
+	animation: keepsake-ink 0.25s calc(var(--heart-start) + 0.6s) ease-out both;
 }
 .active .keepsake-lace {
-	animation: keepsake-ink 0.55s calc(var(--heart-start) + 1.8s) ease-out both;
+	animation: keepsake-ink 0.25s calc(var(--heart-start) + 0.7s) ease-out both;
 }
 .active .keepsake-heart-copy {
-	animation: keepsake-ink 0.55s calc(var(--heart-start) + 1.95s) ease-out both;
+	animation: keepsake-ink 0.35s calc(var(--heart-start) + 0.8s) ease-out both;
 }
 .active .flower-one {
 	animation: flower-arrive 0.75s calc(var(--heart-start) + 2.55s) ease-out
@@ -2608,8 +2609,8 @@ details p {
 }
 .active .keepsake-details {
 	animation:
-		keepsake-arrive 0.6s 2.15s ease-out both,
-		story-button-pulse 2.6s 2.8s ease-in-out infinite;
+		keepsake-arrive 0.35s ease-out both,
+		story-button-pulse 1.8s 0.35s ease-in-out infinite;
 }
 .keepsake-details::after {
 	content: "";
@@ -2621,7 +2622,7 @@ details p {
 	pointer-events: none;
 }
 .active .keepsake-details::after {
-	animation: story-button-ripple 2.6s 2.8s ease-out infinite;
+	animation: story-button-ripple 1.8s 0.35s ease-out infinite;
 }
 .paused-visibility .keepsake-details,
 .paused-visibility .keepsake-details::after {
