@@ -1,0 +1,986 @@
+<!doctype html>
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			content="width=device-width, initial-scale=1"
+			name="viewport"
+		/>
+		<meta
+			content="#f6ead7"
+			name="theme-color"
+		/>
+		<title>Romain &amp; Josephine — The Beginning of Forever</title>
+		<meta
+			name="description"
+			content="Join Romain and Josephine on January 9th, 2027 at 8:00 AM GMT at Teshie Camp Appiah Mess. Open our invitation and let the story unfold."
+		/>
+		<meta
+			property="og:type"
+			content="website"
+		/>
+		<meta
+			property="og:title"
+			content="Romain &amp; Josephine — The Beginning of Forever"
+		/>
+		<meta
+			property="og:description"
+			content="January 9th, 2027 · 8:00 AM GMT · Teshie Camp Appiah Mess. We look forward to celebrating with you."
+		/>
+		<meta
+			property="og:url"
+			content="https://romain-and-josephine-2027.web.app/"
+		/>
+		<meta
+			property="og:image"
+			content="https://romain-and-josephine-2027.web.app/assets/photos/pgy17.jpg"
+		/>
+		<meta
+			property="og:image:alt"
+			content="Romain and Josephine together"
+		/>
+		<link
+			rel="icon"
+			href="assets/heart-fill.svg"
+			type="image/svg+xml"
+		/>
+		<link
+			href="styles.css"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<div
+			aria-hidden="true"
+			class="atmosphere"
+		>
+			<div class="corner corner-top"></div>
+			<div class="corner corner-bottom"></div>
+			<div class="light light-one"></div>
+			<div class="light light-two"></div>
+			<canvas id="gold-dust"></canvas>
+			<div class="grain"></div>
+		</div>
+		<header class="topbar">
+			<span
+				aria-label="Romain and Josephine"
+				class="monogram"
+				>R<span>&amp;</span>J</span
+			>
+			<p class="topbar-caption">THE BEGINNING OF FOREVER</p>
+			<div class="controls">
+				<button
+					aria-pressed="false"
+					id="sound"
+					title="Play our soundtrack"
+					type="button"
+				>
+					<span
+						aria-hidden="true"
+						class="sound-icon"
+						>♪</span
+					><span id="sound-label">Sound off</span></button
+				><button
+					aria-pressed="false"
+					hidden=""
+					id="play"
+					type="button"
+				>
+					<span
+						aria-hidden="true"
+						id="play-icon"
+						>▶</span
+					><span id="play-label">Play story</span></button
+				><button
+					aria-label="Enter full screen"
+					id="fullscreen"
+					title="Full screen"
+					type="button"
+				>
+					<span aria-hidden="true">⛶</span>
+				</button>
+			</div>
+		</header>
+		<audio
+			id="background-music"
+			src="assets/bless-the-broken-road.mp3"
+			preload="auto"
+			autoplay
+			loop
+		></audio>
+		<div
+			class="reading-progress"
+			hidden=""
+		>
+			<span id="reading-progress-fill"></span>
+		</div>
+		<main
+			aria-label="Romain and Josephine’s interactive wedding invitation"
+			id="theatre"
+		>
+			<section
+				aria-labelledby="welcome-title"
+				class="scene opening active"
+				data-scene="0"
+				id="welcome"
+			>
+				<div class="intro-copy">
+					<p class="eyebrow reveal">
+						A LITTLE ENVELOPE. A BEAUTIFUL BEGINNING.
+					</p>
+					<h1
+						class="script reveal"
+						id="welcome-title"
+					>
+						Romain <span>&amp;</span> Josephine
+					</h1>
+					<p class="intro-line reveal">You are part of our story.</p>
+				</div>
+				<button
+					aria-label="Break the seal and enter our story"
+					class="movie-envelope"
+					id="open-envelope"
+				>
+					<span
+						aria-hidden="true"
+						class="envelope-glow"
+					></span
+					><span
+						aria-hidden="true"
+						class="envelope-back"
+					></span
+					><span
+						aria-hidden="true"
+						class="opening-letter-window"
+						><span class="opening-letter"
+							><img
+								alt=""
+								src="assets/paper.png"
+							/><span class="opening-letter-copy"
+								><span class="opening-letter-label"
+									>FOR<br />THE UNION OF</span
+								><span class="script opening-letter-names"
+									>Romain<br /><span>&amp;</span
+									><br />Josephine</span
+								></span
+							></span
+						></span
+					><span
+						aria-hidden="true"
+						class="envelope-front"
+					></span
+					><span
+						aria-hidden="true"
+						class="envelope-flap"
+					></span
+					><img
+						alt="Gold floral wax seal"
+						class="wax-seal"
+						src="assets/seal.png"
+					/><span
+						aria-hidden="true"
+						class="seal-shimmer"
+					></span>
+				</button>
+				<div class="intro-foot reveal">
+					<p class="open-label">TAP ANYWHERE TO OPEN</p>
+					<p class="small-note">
+						A little magic. A lifetime of love.
+					</p>
+				</div>
+			</section>
+			<section
+				aria-labelledby="date-title"
+				class="scene date-scene"
+				data-scene="1"
+				hidden=""
+				id="date"
+			>
+				<div class="keepsake-layout">
+					<h2
+						class="sr-only"
+						id="date-title"
+					>
+						The Beginning of Forever<br /><span>starts Here</span>
+					</h2>
+					<div class="keepsake-stage">
+						<div id="opened-envelope-slot"></div>
+						<div
+							aria-hidden="true"
+							class="keepsake-flowers"
+						>
+							<img
+								alt=""
+								class="keepsake-bouquet"
+								src="assets/components/flowers-lower-right.png"
+								width="1536"
+								height="1024"
+							/>
+						</div>
+						<div class="keepsake-heart">
+							<svg
+								aria-hidden="true"
+								class="keepsake-heart-outline"
+								viewbox="-9.6 -14.5 219.1 194.5"
+							>
+								<path
+									d="M199.326,44.459c-11.27-57.967-81.908-58.936-99.326-4.746 C82.582-14.476,11.942-13.508,0.674,44.459C-9.551,97.051,100,180.024,100,180.024S209.55,97.051,199.326,44.459z"
+									pathlength="1"
+								></path>
+							</svg>
+							<img
+								alt=""
+								class="keepsake-lace"
+								src="assets/heart.svg"
+							/>
+							<div class="keepsake-heart-copy">
+								<h3 class="script">Save the date</h3>
+								<p>SATURDAY</p>
+								<p class="keepsake-date">JANUARY 9TH 2027</p>
+								<p>8am GMT</p>
+							</div>
+						</div>
+						<button
+							class="keepsake-details"
+							data-next=""
+						>
+							<span>BEGIN OUR</span
+							><strong class="script">Story</strong
+							><span aria-hidden="true">→</span>
+						</button>
+					</div>
+				</div>
+			</section>
+			<section
+				aria-labelledby="scene-one-title"
+				class="scene portrait-scene"
+				data-scene="2"
+				hidden=""
+				id="chapter-1"
+			>
+				<div class="story-layout">
+					<div class="photo-column">
+						<div class="photo-frame">
+							<img
+								alt="Romain and Josephine together, in a dark suit and white dress"
+								class="portrait"
+								decoding="async"
+								height="1350"
+								src="assets/photos/pgy17.jpg"
+								width="1080"
+							/>
+						</div>
+						<p class="photo-caption reveal">
+							ROMAIN &amp; JOSEPHINE
+						</p>
+					</div>
+					<div class="story-copy">
+						<p class="eyebrow reveal">01 / A BEAUTIFUL BEGINNING</p>
+						<h2
+							class="reveal"
+							id="scene-one-title"
+						>
+							Every beautiful thing<br /><em class="script"
+								>has its time.</em
+							>
+						</h2>
+						<div class="fine-line reveal"></div>
+						<blockquote class="reveal">
+							“He hath made every thing beautiful in his
+							time...”<cite>Ecclesiastes 3:11</cite>
+						</blockquote>
+						<button
+							class="next-link reveal"
+							data-next=""
+						>
+							Let the story unfold
+							<span aria-hidden="true">→</span>
+						</button>
+					</div>
+				</div>
+			</section>
+			<section
+				aria-labelledby="scene-two-title"
+				class="scene portrait-scene reverse"
+				data-scene="3"
+				hidden=""
+				id="chapter-2"
+			>
+				<div class="story-layout">
+					<div class="photo-column">
+						<div class="photo-frame">
+							<img
+								alt="Romain kissing Josephine’s hand as they embrace"
+								class="portrait"
+								decoding="async"
+								height="1620"
+								src="assets/photos/pgy13.jpg"
+								width="1080"
+							/>
+						</div>
+						<p class="photo-caption reveal">
+							TWO HEARTS · ONE BEGINNING
+						</p>
+					</div>
+					<div class="story-copy">
+						<p class="eyebrow reveal">02 / TOGETHER</p>
+						<h2
+							class="reveal"
+							id="scene-two-title"
+						>
+							Two hearts.<br /><em class="script"
+								>One beginning.</em
+							>
+						</h2>
+						<p class="story-line reveal">
+							A new chapter. A shared promise. A lifetime waiting
+							to unfold.
+						</p>
+						<button
+							class="next-link reveal"
+							data-next=""
+						>
+							Turn the page <span aria-hidden="true">→</span>
+						</button>
+					</div>
+				</div>
+			</section>
+			<section
+				aria-labelledby="scene-three-title"
+				class="scene portrait-scene"
+				data-scene="4"
+				hidden=""
+				id="chapter-3"
+			>
+				<div class="story-layout">
+					<div class="photo-column">
+						<div class="photo-frame">
+							<img
+								alt="Josephine resting her head on Romain’s shoulder"
+								class="portrait"
+								decoding="async"
+								height="1350"
+								src="assets/photos/pgy8.jpg"
+								width="1080"
+							/>
+						</div>
+						<p class="photo-caption reveal">SURROUNDED BY LOVE</p>
+					</div>
+					<div class="story-copy">
+						<p class="eyebrow reveal">
+							03 / OUR FAMILIES &amp; YOU
+						</p>
+						<h2
+							class="reveal"
+							id="scene-three-title"
+						>
+							Two lives.<br /><em class="script"
+								>A circle of love.</em
+							>
+						</h2>
+						<p class="story-line reveal">
+							Together with our families, we invite you to share
+							the beginning of our forever.
+						</p>
+						<button
+							class="next-link reveal"
+							data-next=""
+						>
+							Your invitation <span aria-hidden="true">→</span>
+						</button>
+					</div>
+				</div>
+			</section>
+			<section
+				aria-labelledby="final-title"
+				class="scene invitation-scroll"
+				data-scene="5"
+				hidden=""
+				id="invitation"
+			>
+				<div
+					class="invitation-journey"
+					id="invitation-top"
+				>
+					<header
+						class="invitation-heading paper-panel"
+						data-section="Your invitation"
+						id="invitation-heading"
+					>
+						<p class="eyebrow">THE BEGINNING OF FOREVER</p>
+						<h2
+							class="script"
+							id="final-title"
+						>
+							Romain <span>&amp;</span> Josephine
+						</h2>
+						<p class="invitation-subtitle">
+							We’re saving a beautiful day for us. And for you.
+						</p>
+					</header>
+					<img
+						alt="Romain and Josephine smiling together in white"
+						class="couple-photo invitation-hero"
+						decoding="async"
+						height="2699"
+						src="assets/photos/pgy18iii.jpg"
+						width="2160"
+					/>
+					<section
+						aria-labelledby="union-title"
+						class="invitation-letter family-invitation paper-panel"
+						data-section="Our family invitation"
+						id="family-invitation"
+					>
+						<p class="family-request">
+							<span class="family-hosts"
+								>The Bampoe Addo and Asampong families</span
+							>
+							<span>request the honour of your presence</span>
+							<span
+								>at the marriage ceremony of their
+								children</span
+							>
+						</p>
+						<div class="family-composition">
+							<img
+								class="family-floral-corner"
+								src="assets/components/flowers-upper-left.png"
+								alt=""
+								width="1522"
+								height="1033"
+								loading="lazy"
+								decoding="async"
+							/>
+							<figure class="family-couple">
+								<img
+									src="assets/components/couple-cutout.png"
+									alt="Josephine embracing Romain, both dressed in black"
+									width="1130"
+									height="1392"
+									loading="lazy"
+									decoding="async"
+								/>
+							</figure>
+							<div class="family-text-panel">
+								<h3
+									class="family-names"
+									id="union-title"
+									aria-label="Augustus Romain Bampoe Addo and Josephine Asampong"
+								>
+									<span class="family-name-group">
+										<span class="family-pre-name"
+											>Augustus</span
+										>
+										<span class="family-given-name"
+											>Romain</span
+										>
+										<span class="family-surname"
+											>Bampoe Addo</span
+										>
+									</span>
+									<span
+										class="family-ampersand script"
+										aria-hidden="true"
+										>&amp;</span
+									>
+									<span class="family-name-group">
+										<span class="family-given-name"
+											>Josephine</span
+										>
+										<span class="family-surname"
+											>Asampong</span
+										>
+									</span>
+								</h3>
+								<div class="family-event">
+									<div
+										class="family-ornament"
+										aria-hidden="true"
+									></div>
+									<p class="family-event-date">
+										<time datetime="2027-01-09"
+											>Saturday, 9 January 2027</time
+										>
+									</p>
+									<p class="family-event-time">
+										<time datetime="2027-01-09T08:00:00Z"
+											>8:00 am <span>GMT</span></time
+										>
+									</p>
+									<p class="family-event-venue">
+										Teshie Camp Appiah Mess
+									</p>
+									<p class="family-event-location">
+										Teshie, Accra, Ghana
+									</p>
+								</div>
+							</div>
+							<div
+								class="family-flourish"
+								aria-hidden="true"
+							>
+								<img
+									class="family-silk"
+									src="assets/components/copper-silk.png"
+									alt=""
+									width="1983"
+									height="793"
+									loading="lazy"
+									decoding="async"
+								/>
+								<img
+									class="family-floral-spray"
+									src="assets/components/flowers-lower-right.png"
+									alt=""
+									width="1536"
+									height="1024"
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+						</div>
+						<blockquote class="family-blessing">
+							“He hath made every thing beautiful in his time...”
+							<cite>Ecclesiastes 3:11</cite>
+						</blockquote>
+						<div class="resource-actions family-actions">
+							<button
+								aria-haspopup="dialog"
+								class="pill"
+								data-dialog="calendar-dialog"
+							>
+								Add to calendar
+								<span aria-hidden="true">＋</span>
+							</button>
+						</div>
+					</section>
+					<section
+						aria-labelledby="countdown-title"
+						class="celebration-panel paper-panel"
+						data-section="Until we say I do"
+						id="countdown"
+					>
+						<p class="eyebrow">EVERY DAY BRINGS US CLOSER</p>
+						<h3
+							class="script"
+							id="countdown-title"
+						>
+							Until we say “I do”
+						</h3>
+						<div
+							aria-label="Time until January 9th 2027 at 8 AM GMT"
+							class="countdown"
+						>
+							<div>
+								<strong
+									data-count="days"
+									id="countdown-days"
+									>—</strong
+								><span>DAYS</span>
+							</div>
+							<div>
+								<strong
+									data-count="hours"
+									id="countdown-hours"
+									>—</strong
+								><span>HOURS</span>
+							</div>
+							<div>
+								<strong
+									data-count="minutes"
+									id="countdown-minutes"
+									>—</strong
+								><span>MINUTES</span>
+							</div>
+							<div>
+								<strong
+									data-count="seconds"
+									id="countdown-seconds"
+									>—</strong
+								><span>SECONDS</span>
+							</div>
+						</div>
+						<p
+							hidden=""
+							id="countdown-message"
+						>
+							Our wedding day is here.
+						</p>
+
+						<p class="invitation-paragraph">
+							Every passing moment brings us closer to celebrating
+							with you.
+						</p>
+					</section>
+					<div class="invitation-photo-pair">
+						<img
+							alt="Romain and Josephine embracing in black formal clothing"
+							class="couple-photo"
+							decoding="async"
+							height="1350"
+							loading="lazy"
+							src="assets/photos/pgy9i.jpg"
+							width="1080"
+						/><img
+							alt="Josephine resting her head on Romain’s shoulder"
+							class="couple-photo"
+							decoding="async"
+							height="1350"
+							loading="lazy"
+							src="assets/photos/pgy8.jpg"
+							width="1080"
+						/>
+					</div>
+					<section
+						aria-labelledby="journey-programme-title"
+						class="programme-panel paper-panel"
+						data-section="Our day, together"
+						id="wedding-programme"
+					>
+						<p class="eyebrow">SATURDAY, JANUARY 9TH 2027</p>
+						<h3
+							class="script"
+							id="journey-programme-title"
+							tabindex="-1"
+						>
+							Our day, together
+						</h3>
+
+						<ol class="programme-timeline">
+							<li>
+								<span
+									aria-hidden="true"
+									class="programme-art art-arch"
+								></span>
+								<div>
+									<p class="eyebrow">
+										SATURDAY · 8:00 AM GMT
+									</p>
+									<h4>A beautiful beginning</h4>
+									<p>
+										Join us at Teshie Camp Appiah Mess<br />as
+										we begin our forever.
+									</p>
+								</div>
+							</li>
+							<li>
+								<span
+									aria-hidden="true"
+									class="programme-art art-couple"
+								></span>
+								<div>
+									<p class="eyebrow">THE CELEBRATION</p>
+									<h4>A day to remember</h4>
+									<p>
+										The full order of events and timings
+										will follow with the formal invitation.
+									</p>
+								</div>
+							</li>
+						</ol>
+						<div class="venue-inline">
+							<p class="eyebrow">MEET US HERE</p>
+							<h4>Teshie Camp Appiah Mess</h4>
+							<p>Teshie, Accra, Ghana</p>
+							<div class="resource-actions">
+								<a
+									class="outline-button"
+									href="https://www.google.com/maps/dir/?api=1&amp;destination=5.5758116%2C-0.120851&amp;travelmode=driving&amp;dir_action=navigate"
+									rel="noopener noreferrer"
+									target="_blank"
+									>Get directions
+									<span aria-hidden="true">↗</span></a
+								>
+							</div>
+						</div>
+						<div class="guest-details">
+							<details>
+								<summary>A note on gifts</summary>
+								<p>
+									Gift details will follow with the formal
+									invitation.
+								</p>
+							</details>
+						</div>
+					</section>
+					<img
+						alt="Romain kissing Josephine’s forehead as they hold a bouquet"
+						class="couple-photo invitation-closing-photo"
+						decoding="async"
+						height="1350"
+						loading="lazy"
+						src="assets/photos/pgy14.jpg"
+						width="1080"
+					/>
+					<section
+						aria-labelledby="rsvp-title"
+						class="rsvp-panel paper-panel"
+						data-section="Will you join us?"
+						id="rsvp"
+					>
+						<p class="eyebrow">WE WOULD LOVE TO SEE YOU</p>
+						<h2
+							class="script"
+							id="rsvp-title"
+						>
+							Will you join us?
+						</h2>
+						<p class="guest-intro">
+							We look forward to celebrating with you.
+						</p>
+						<div
+							class="venue-panel"
+							id="rsvp-pending"
+						>
+							<h3>Keep the date close</h3>
+							<p>
+								RSVP details will follow with the formal
+								invitation.
+							</p>
+							<button
+								class="pill"
+								data-dialog="calendar-dialog"
+							>
+								Save the date <span aria-hidden="true">＋</span>
+							</button>
+						</div>
+						<form
+							hidden=""
+							id="rsvp-form"
+							action="https://formsubmit.co/afyapeggyaddo@gmail.com"
+							method="POST"
+						>
+							<input
+								type="hidden"
+								name="_subject"
+								value="Wedding RSVP — Romain &amp; Josephine"
+							/>
+							<input
+								type="hidden"
+								name="_template"
+								value="table"
+							/>
+							<input
+								type="hidden"
+								name="_url"
+								value="https://romain-and-josephine-2027.web.app/"
+							/>
+							<input
+								type="hidden"
+								name="_next"
+								value="https://romain-and-josephine-2027.web.app/?rsvp=sent#rsvp"
+							/>
+							<input
+								type="hidden"
+								name="_captcha"
+								value="false"
+							/>
+							<div
+								class="rsvp-honeypot"
+								aria-hidden="true"
+							>
+								<label for="guest-website"
+									>Leave this field empty</label
+								>
+								<input
+									id="guest-website"
+									name="_honey"
+									tabindex="-1"
+									autocomplete="off"
+								/>
+							</div>
+							<label for="guest-name">Your name</label
+							><input
+								autocomplete="name"
+								id="guest-name"
+								maxlength="120"
+								name="name"
+								required=""
+							/>
+							<fieldset>
+								<legend>Will you be joining us?</legend>
+								<label class="radio-choice"
+									><input
+										name="attendance"
+										required=""
+										type="radio"
+										value="Joyfully attending"
+									/>
+									Joyfully attending</label
+								><label class="radio-choice"
+									><input
+										name="attendance"
+										type="radio"
+										value="Celebrating with you in spirit"
+									/>
+									Celebrating with you in spirit</label
+								>
+							</fieldset>
+							<label for="guest-song"
+								>A song for our playlist
+								<span>(optional)</span></label
+							><input
+								id="guest-song"
+								maxlength="180"
+								name="song"
+							/>
+							<button
+								class="pill"
+								id="rsvp-submit"
+								type="submit"
+							>
+								Send my RSVP
+								<span aria-hidden="true">→</span>
+							</button>
+							<p
+								class="detail-note"
+								id="rsvp-delivery-note"
+							></p>
+							<p
+								id="rsvp-status"
+								class="detail-note"
+								role="status"
+								aria-live="polite"
+							></p>
+						</form>
+						<div
+							class="venue-panel"
+							hidden=""
+							id="rsvp-confirmation"
+						>
+							<h3
+								id="rsvp-confirmation-title"
+								tabindex="-1"
+							>
+								Thank you for your RSVP
+							</h3>
+							<p>
+								Your response has been sent to Romain and
+								Josephine.
+							</p>
+							<p>
+								We look forward to celebrating this beautiful
+								day together.
+							</p>
+						</div>
+					</section>
+					<footer
+						class="invitation-closing paper-panel"
+						data-section="The beginning of forever"
+					>
+						<p class="script">The beginning of forever.</p>
+						<p class="eyebrow">
+							ROMAIN &amp; JOSEPHINE · 09.01.2027
+						</p>
+						<button
+							class="text-button"
+							data-replay=""
+						>
+							Experience it again
+							<span aria-hidden="true">↺</span>
+						</button>
+					</footer>
+				</div>
+			</section>
+		</main>
+
+		<dialog
+			aria-labelledby="calendar-dialog-title"
+			class="guest-dialog"
+			id="calendar-dialog"
+		>
+			<button
+				aria-label="Close calendar options"
+				class="dialog-close"
+				data-close-dialog=""
+			>
+				×
+			</button>
+			<p class="eyebrow">KEEP A LITTLE SPACE FOR US</p>
+			<h2
+				class="script"
+				id="calendar-dialog-title"
+			>
+				Save our date
+			</h2>
+			<p>
+				Romain &amp; Josephine<br />Saturday, January 9th 2027 · 8:00 AM
+				GMT<br />Teshie Camp Appiah Mess
+			</p>
+			<div class="calendar-options">
+				<a
+					class="pill"
+					href="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Romain%20and%20Josephine%20-%20Save%20the%20Date&amp;dates=20270109T080000Z%2F20270109T080000Z&amp;stz=Africa%2FAccra&amp;etz=Africa%2FAccra&amp;details=The%20union%20of%20Augustus%20Romain%20Bampoe%20Addo%20and%20Josephine%20Asampong.%20Formal%20invitation%20to%20follow.%20End%20time%20to%20be%20confirmed.%20Venue%20map%3A%20https%3A%2F%2Fmaps.app.goo.gl%2F4MBoLBPckzoavvo46&amp;location=Teshie%20Camp%20Appiah%20Mess"
+					id="google-calendar"
+					rel="noopener noreferrer"
+					target="_blank"
+					>Google Calendar <span aria-hidden="true">↗</span></a
+				><a
+					class="outline-button"
+					download="romain-and-josephine-save-the-date.ics"
+					href="assets/romain-and-josephine-save-the-date.ics"
+					id="calendar-download"
+					>Apple / Outlook / calendar file
+					<span aria-hidden="true">↓</span></a
+				>
+			</div>
+			<p class="detail-note">
+				Google Calendar opens an event for you to review and save. For
+				Apple Calendar or Outlook, download and open the calendar file.
+			</p>
+		</dialog>
+
+		<footer
+			class="story-navigation"
+			hidden=""
+		>
+			<button
+				aria-label="Previous scene"
+				class="nav-arrow"
+				id="previous"
+			>
+				←
+			</button>
+			<div class="progress-area">
+				<div class="chapter-label">
+					<span id="chapter-name">A beautiful beginning</span
+					><span id="chapter-number">01 / 07</span>
+				</div>
+				<div
+					aria-hidden="true"
+					class="chapters"
+				>
+					<span class="story-track"
+						><span id="story-progress"></span
+					></span>
+				</div>
+			</div>
+			<button
+				aria-label="Next scene"
+				class="nav-arrow"
+				id="next"
+			>
+				→
+			</button>
+		</footer>
+		<p
+			aria-live="polite"
+			class="sr-only"
+			id="announcement"
+			role="status"
+		></p>
+		<noscript
+			><div class="no-script">
+				Romain &amp; Josephine · Saturday, January 9th 2027 · 8:00 AM
+				GMT · Teshie Camp Appiah Mess. Enable JavaScript to open the
+				interactive invitation.
+			</div></noscript
+		>
+		<script
+			type="module"
+			src="story.js"
+		></script>
+	</body>
+</html>
