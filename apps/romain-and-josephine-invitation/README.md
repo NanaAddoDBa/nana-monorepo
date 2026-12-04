@@ -59,10 +59,16 @@ the tab pauses audio; returning resumes it when sound remains enabled.
 The six selected photographs and supplied media retain their exact bytes.
 `asset-integrity.json` records their SHA-256 values and is checked before each
 build. Any intentional asset replacement requires updating that manifest after
-review. Photo framing is controlled with CSS. The family invitation is typeset
-directly on the continuous paper scroll, with the family request, stacked names,
-date, time and venue followed by calendar and directions controls. Its wording
-and visual hierarchy follow the supplied invitation reference.
+review. Photo framing is controlled with CSS. The family invitation uses separate
+transparent couple, copper silk and floral assets, with live text beside the
+couple on the continuous paper texture. The outer container is transparent, exposing the continuous paper texture. The original full
+portrait remains above this section, followed by the families' invitation text. On desktop, the composition follows the
+supplied invitation reference; on phones, the uncropped couple sits above the
+names and event details in a vertical stack. The invitation text sits directly on the
+paper beneath the copper silk, with larger type and comfortable spacing.
+The same floral assets frame the envelope, story and reading view, with quieter decoration behind reading text. The calendar
+action remains here; a single directions action is available in the venue section.
+The extracted components are stored separately from the six original photographs.
 
 ## RSVP and event details
 

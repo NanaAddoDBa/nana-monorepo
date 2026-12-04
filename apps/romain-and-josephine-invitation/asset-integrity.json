@@ -4,6 +4,22 @@
 		"sha256": "c32d68d5810145b3d88c9ce0fa21d434392a1a650f3a198123ec1ef25553f31e"
 	},
 	{
+		"path": "assets/components/copper-silk.png",
+		"sha256": "0fa66b417c224028d86885a9a93c1cddc8ec316b5fe49b16fcd5c7e6afc41675"
+	},
+	{
+		"path": "assets/components/couple-cutout.png",
+		"sha256": "af59029c58cb5998e6f0c642e210666fa41877340485f4c9e05084c327ce33f8"
+	},
+	{
+		"path": "assets/components/flowers-lower-right.png",
+		"sha256": "625b5d84f6cdd3bc3f5dfc6fc6f152d8b0ff304b1c4e3182ac3d2e63531c9ac1"
+	},
+	{
+		"path": "assets/components/flowers-upper-left.png",
+		"sha256": "b9897a1a97671e9f199ca44db34d1dad2ad0e5e1a0f51b65ec224502d911f548"
+	},
+	{
 		"path": "assets/cream-paper-background.png",
 		"sha256": "af702f214b4fe1766af64b2d4d996bc4e553e49e9ce2052d62db9b25089df40b"
 	},
