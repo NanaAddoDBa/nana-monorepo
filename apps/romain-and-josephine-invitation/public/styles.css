@@ -2900,10 +2900,22 @@ dialog[open] :is(.pill, .outline-button, .text-button),
 	margin: 0 auto;
 	text-align: left;
 }
-.rsvp-panel #rsvp-review {
+.rsvp-panel #rsvp-confirmation {
 	background: none;
 	padding: 30px 0 0;
 	text-align: left;
+}
+.rsvp-honeypot {
+	position: absolute;
+	left: -10000px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+#rsvp-submit:disabled {
+	animation: none;
+	opacity: 0.7;
+	cursor: wait;
 }
 #rsvp-form > input {
 	min-height: 48px;

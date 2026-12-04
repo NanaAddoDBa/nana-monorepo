@@ -749,7 +749,48 @@
 						<form
 							hidden=""
 							id="rsvp-form"
+							action="https://formsubmit.co/afyapeggyaddo@gmail.com"
+							method="POST"
 						>
+							<input
+								type="hidden"
+								name="_subject"
+								value="Wedding RSVP — Romain &amp; Josephine"
+							/>
+							<input
+								type="hidden"
+								name="_template"
+								value="table"
+							/>
+							<input
+								type="hidden"
+								name="_url"
+								value="https://romain-and-josephine-2027.web.app/"
+							/>
+							<input
+								type="hidden"
+								name="_next"
+								value="https://romain-and-josephine-2027.web.app/?rsvp=sent#rsvp"
+							/>
+							<input
+								type="hidden"
+								name="_captcha"
+								value="false"
+							/>
+							<div
+								class="rsvp-honeypot"
+								aria-hidden="true"
+							>
+								<label for="guest-website"
+									>Leave this field empty</label
+								>
+								<input
+									id="guest-website"
+									name="_honey"
+									tabindex="-1"
+									autocomplete="off"
+								/>
+							</div>
 							<label for="guest-name">Your name</label
 							><input
 								autocomplete="name"
@@ -790,50 +831,38 @@
 								id="rsvp-submit"
 								type="submit"
 							>
-								Review my response
+								Send my RSVP
 								<span aria-hidden="true">→</span>
 							</button>
 							<p
 								class="detail-note"
 								id="rsvp-delivery-note"
 							></p>
+							<p
+								id="rsvp-status"
+								class="detail-note"
+								role="status"
+								aria-live="polite"
+							></p>
 						</form>
 						<div
 							class="venue-panel"
 							hidden=""
-							id="rsvp-review"
+							id="rsvp-confirmation"
 						>
-							<h3>Your RSVP message</h3>
-							<p id="rsvp-message"></p>
-							<div class="resource-actions">
-								<a
-									class="pill"
-									href="mailto:afyapeggyaddo@gmail.com"
-									id="rsvp-email"
-									>Send by email
-									<span aria-hidden="true">↗</span></a
-								>
-							</div>
-							<p class="rsvp-recipient">
-								Email: afyapeggyaddo@gmail.com
+							<h3
+								id="rsvp-confirmation-title"
+								tabindex="-1"
+							>
+								Thank you for your RSVP
+							</h3>
+							<p>
+								Your response has been sent to Romain and
+								Josephine.
 							</p>
-							<a
-								class="text-button"
-								href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=afyapeggyaddo%40gmail.com"
-								id="rsvp-gmail"
-								rel="noopener noreferrer"
-								target="_blank"
-								>Use Gmail in your browser ↗</a
-							>
-							<button
-								class="text-button"
-								id="rsvp-edit"
-							>
-								Edit your response
-							</button>
-							<p class="detail-note">
-								Send the email in the app that opens to complete
-								your RSVP.
+							<p>
+								We look forward to celebrating this beautiful
+								day together.
 							</p>
 						</div>
 					</section>
@@ -949,6 +978,9 @@
 				interactive invitation.
 			</div></noscript
 		>
-		<script src="story.js"></script>
+		<script
+			type="module"
+			src="story.js"
+		></script>
 	</body>
 </html>

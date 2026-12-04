@@ -1,3 +1,5 @@
+import { prepareRsvp } from "./rsvp.js";
+
 const scenes = [...document.querySelectorAll(".scene")];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const chapterNames = [
@@ -407,50 +409,50 @@ function updateCountdown() {
 		Date.now() < weddingTime;
 }
 
-// A confirmed recipient enables the RSVP form.
-const rsvpContact = {
-	email: "afyapeggyaddo@gmail.com",
-};
-const rsvpEnabled = Boolean(rsvpContact.email);
-document.querySelector("#rsvp-pending").hidden = rsvpEnabled;
-document.querySelector("#rsvp-form").hidden = !rsvpEnabled;
-if (rsvpEnabled) {
+const rsvpReturned =
+	new URLSearchParams(location.search).get("rsvp") === "sent";
+const rsvpForm = document.querySelector("#rsvp-form");
+document.querySelector("#rsvp-pending").hidden = true;
+rsvpForm.hidden = rsvpReturned;
+document.querySelector("#rsvp-confirmation").hidden = !rsvpReturned;
+if (!rsvpReturned) {
 	document.querySelector("#rsvp-delivery-note").textContent =
-		"Review your response, then send it by email.";
-	document.querySelector("#rsvp-form").addEventListener("submit", (event) => {
-		event.preventDefault();
+		"Your response is sent directly to Romain and Josephine by email.";
+	rsvpForm.addEventListener("submit", (event) => {
 		const form = event.currentTarget;
-		if (!form.reportValidity()) return;
-		const fields = new FormData(form);
-		const name = String(fields.get("name")).trim();
-		if (!name) {
-			document
-				.querySelector("#guest-name")
-				.setCustomValidity("Please enter your name.");
-			form.reportValidity();
+		const submit = document.querySelector("#rsvp-submit");
+		const status = document.querySelector("#rsvp-status");
+		if (submit.disabled || !form.reportValidity()) {
+			event.preventDefault();
 			return;
 		}
-		const song = String(fields.get("song")).trim();
-		const message = `RSVP — Romain & Josephine\nJanuary 9th, 2027\n\nName: ${name}\nResponse: ${fields.get("attendance")}${song ? `\nSong request: ${song}` : ""}`;
-		document.querySelector("#rsvp-message").textContent = message;
-		const subject = "RSVP — Romain & Josephine";
-		document.querySelector("#rsvp-email").href =
-			`mailto:${rsvpContact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-		document.querySelector("#rsvp-gmail").href =
-			`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(rsvpContact.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-		form.hidden = true;
-		document.querySelector("#rsvp-review").hidden = false;
-		document.querySelector("#rsvp-email").focus();
+		const fields = new FormData(form);
+		if (String(fields.get("_honey") || "").trim()) {
+			event.preventDefault();
+			return;
+		}
+		try {
+			const response = prepareRsvp(Object.fromEntries(fields));
+			form.elements.namedItem("name").value = response.name;
+			form.elements.namedItem("song").value = response.song;
+		} catch (error) {
+			event.preventDefault();
+			status.textContent = error.message;
+			document.querySelector("#guest-name").focus();
+			return;
+		}
+		submit.disabled = true;
+		submit.textContent = "Sending your RSVP…";
+		form.setAttribute("aria-busy", "true");
+		status.textContent =
+			"Sending your response. You’ll return here with a thank-you message.";
 	});
-	document
-		.querySelector("#guest-name")
-		.addEventListener("input", (event) =>
-			event.target.setCustomValidity(""),
-		);
-	document.querySelector("#rsvp-edit").addEventListener("click", () => {
-		document.querySelector("#rsvp-review").hidden = true;
-		document.querySelector("#rsvp-form").hidden = false;
-		document.querySelector("#guest-name").focus();
+	window.addEventListener("pageshow", () => {
+		rsvpForm.removeAttribute("aria-busy");
+		const submit = document.querySelector("#rsvp-submit");
+		submit.disabled = false;
+		submit.textContent = "Send my RSVP →";
+		document.querySelector("#rsvp-status").textContent = "";
 	});
 }
 
@@ -674,15 +676,21 @@ reduceMotion.addEventListener("change", () => {
 	} else resumeDust();
 });
 
-const initialRoute = routeFromHash();
+const initialRoute = rsvpReturned
+	? { scene: 5, section: document.querySelector("#rsvp") }
+	: routeFromHash();
 activateScene(initialRoute.scene, "replace");
 if (initialRoute.section)
-	requestAnimationFrame(() =>
+	requestAnimationFrame(() => {
 		initialRoute.section.scrollIntoView({
 			behavior: "instant",
 			block: "start",
-		}),
-	);
+		});
+		if (rsvpReturned)
+			document
+				.querySelector("#rsvp-confirmation-title")
+				.focus({ preventScroll: true });
+	});
 updateCountdown();
 setInterval(updateCountdown, 1000);
 sizeDust();

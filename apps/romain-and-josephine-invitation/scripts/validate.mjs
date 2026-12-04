@@ -24,7 +24,7 @@ export async function validate(root = path.join(appRoot, "public")) {
 	]) {
 		assert(ids.includes(id), `Missing invitation section: ${id}`);
 	}
-	const files = new Set(["styles.css", "story.js"]);
+	const files = new Set(["styles.css", "story.js", "rsvp.js"]);
 	for (const match of html.matchAll(/(?:src|href)="([^\"]+)"/g)) {
 		const url = match[1];
 		if (url.startsWith("#"))

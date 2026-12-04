@@ -79,7 +79,21 @@ The extracted components are stored separately from the six original photographs
 
 ## RSVP and event details
 
-Guests enter their name, attendance and an optional song, review their response,
-then send it through their email app or Gmail. No phone number or WhatsApp contact is published by the invitation. There is no server-side submission
-storage or automatic message sending. Programme details beyond the confirmed
-start time remain pending the formal invitation.
+Guests enter their name, attendance and an optional song, then select Send my
+RSVP. A standard HTML POST sends the named fields directly to the configured
+recipient through FormSubmit. The provider redirects accepted submissions to
+`?rsvp=sent#rsvp`, where the invitation opens at an accessible thank-you message.
+Guest details never appear in the return URL. The form disables repeated clicks
+while sending and restores its controls when guests navigate back. A honeypot
+provides basic spam filtering. The production form has been activated and a
+standard POST verified in the recipient mailbox; AJAX delivery is not used.
+The provider handles email delivery and submission retention. The invitation has
+no database and publishes no phone number or WhatsApp contact. After changes,
+verify the live form, return page and received email together.
+
+Get directions requests driving navigation to the venue coordinates from the
+guest's current location. Google Maps controls location permission and may show a
+route preview when navigation or device location is unavailable.
+
+Programme details beyond the confirmed start time remain pending the formal
+invitation.
