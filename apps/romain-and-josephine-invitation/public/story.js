@@ -16,7 +16,6 @@ envelope.before(envelopeHome);
 const wait = (milliseconds) =>
 	new Promise((resolve) => setTimeout(resolve, milliseconds));
 const envelopeDuration = 2000;
-const introductionDwell = 3000;
 const dwell = 5000;
 let current = 0;
 let transitioning = false;
@@ -40,21 +39,18 @@ function updatePlayControl() {
 		? "Pause story"
 		: "Play story";
 }
-function startTimer(delay = current === 1 ? introductionDwell : dwell) {
+function startTimer(delay = dwell) {
 	stopTimer();
 	remaining = delay;
 	if (
 		!autoPlaying ||
+		current === 0 ||
 		current === 5 ||
 		transitioning ||
 		document.hidden ||
 		document.querySelector("dialog[open]")
 	)
 		return;
-	if (current === 0) {
-		openEnvelope({ historyMode: "replace" });
-		return;
-	}
 	startedAt = performance.now();
 	autoTimer = setTimeout(
 		() => goToScene(current + 1, { historyMode: "replace" }),
@@ -65,7 +61,7 @@ function updateNavigation() {
 	envelope.disabled = transitioning || current !== 0;
 	document.querySelector(".keepsake-details").disabled = transitioning;
 	playButton.disabled = transitioning;
-	playButton.hidden = current === 5;
+	playButton.hidden = current === 0 || current === 5;
 	navigation.hidden = !inStory();
 	document
 		.querySelectorAll("[data-next]")
@@ -552,6 +548,7 @@ function resumeSoundFromGesture(event) {
 	if (
 		!soundRequested ||
 		!soundAwaitingGesture ||
+		soundLoading ||
 		document.hidden ||
 		soundButton.contains(event.target) ||
 		(event.type === "keydown" && !["Enter", " "].includes(event.key))
@@ -559,6 +556,9 @@ function resumeSoundFromGesture(event) {
 		return;
 	setSound(true);
 }
+document.addEventListener("pointerup", resumeSoundFromGesture, {
+	capture: true,
+});
 document.addEventListener("click", resumeSoundFromGesture, { capture: true });
 document.addEventListener("keydown", resumeSoundFromGesture, { capture: true });
 backgroundMusic.addEventListener("playing", () => {

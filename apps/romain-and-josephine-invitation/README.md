@@ -5,9 +5,10 @@ celebrating on Saturday, January 9th, 2027 at 8:00 AM GMT at Teshie Camp Appiah
 Mess, Teshie, Accra, Ghana.
 
 One continuous journey connects the envelope reveal, love story, families,
-countdown, programme and RSVP. The envelope opens automatically over two seconds,
-the save-the-date scene holds for three seconds, and each story chapter advances
-after five seconds. Manual navigation and pause controls remain available.
+countdown, programme and RSVP. The envelope waits for a tap, then opens over two
+seconds. The save-the-date scene and each story chapter advance after five
+seconds. Manual navigation and pause controls remain available. Call-to-action
+buttons share a prominent size pulse, disabled for reduced-motion preferences.
 Tapping a photo, text or empty space advances to the next scene or invitation
 section; controls, forms, scrolling and text selection retain their own behavior.
 The final invitation stays available for reading and responding. Reduced-motion
@@ -49,13 +50,14 @@ cache are excluded from Git. Production deployments are explicit; GitHub pushes
 and pull requests do not automatically deploy this invitation.
 
 After deploying, check the envelope and story sequence, audio, countdown, venue
-links, calendar download and RSVP review on the HTTPS site. Firebase Hosting's
+links, calendar download and RSVP delivery on the HTTPS site. Firebase Hosting's
 release history provides rollback to a previous deployed version.
 
 ## Soundtrack and photographs
 
 The supplied _Bless the Broken Road_ MP3 by Rascal Flatts plays in the background
-at 35% volume and loops. Sound is requested by default. When browser autoplay is
+at 35% volume and loops. Audio preloads and requests playback as the page opens.
+When browser autoplay is
 blocked, the first click, tap or Enter/Space interaction starts playback.
 Guests can turn sound off and resume from the same position. Moving away from
 the tab pauses audio; returning resumes it when sound remains enabled.
@@ -63,7 +65,8 @@ the tab pauses audio; returning resumes it when sound remains enabled.
 The six selected photographs and supplied media retain their exact bytes.
 `asset-integrity.json` records their SHA-256 values and is checked before each
 build. Any intentional asset replacement requires updating that manifest after
-review. Photo framing is controlled with CSS. The family invitation uses separate
+review. Photographs fill consistent 4:5 frames using CSS cover sizing; their
+source files remain unchanged. The family invitation uses separate
 transparent couple, copper silk and floral assets, with live text beside the
 couple on the continuous paper texture. The outer container is transparent, exposing the continuous paper texture. The original full
 portrait remains above this section, followed by the families' invitation text. On desktop, the composition follows the

@@ -505,10 +505,12 @@ img {
 	pointer-events: none;
 }
 .portrait {
+	display: block;
 	width: 100%;
 	height: auto;
 	aspect-ratio: 4/5;
-	object-fit: contain;
+	object-fit: cover;
+	object-position: center 30%;
 	opacity: 1;
 	filter: none;
 	mix-blend-mode: normal;
@@ -2281,7 +2283,9 @@ details p {
 	display: block;
 	width: 100%;
 	height: auto;
-	object-fit: contain;
+	aspect-ratio: 4/5;
+	object-fit: cover;
+	object-position: center 30%;
 	filter: none;
 	transform: none;
 }
@@ -2610,7 +2614,18 @@ details p {
 .active .keepsake-details {
 	animation:
 		keepsake-arrive 0.35s ease-out both,
-		story-button-pulse 1.8s 0.35s ease-in-out infinite;
+		cta-pulse 1.8s 0.35s ease-in-out infinite;
+}
+.active :is(.next-link, .pill, .outline-button, .text-button),
+.story-navigation .nav-arrow,
+dialog[open] :is(.pill, .outline-button, .text-button),
+.active .movie-envelope:not(:disabled) .wax-seal,
+.active .open-label {
+	animation: cta-pulse 1.8s ease-in-out infinite;
+	transform-origin: center;
+}
+.active .next-link {
+	transform-origin: left center;
 }
 .keepsake-details::after {
 	content: "";
@@ -2624,19 +2639,27 @@ details p {
 .active .keepsake-details::after {
 	animation: story-button-ripple 1.8s 0.35s ease-out infinite;
 }
-.paused-visibility .keepsake-details,
+.paused-visibility
+	:is(
+		.keepsake-details,
+		.next-link,
+		.pill,
+		.outline-button,
+		.text-button,
+		.nav-arrow,
+		.wax-seal,
+		.open-label
+	),
 .paused-visibility .keepsake-details::after {
 	animation-play-state: paused;
 }
-@keyframes story-button-pulse {
+@keyframes cta-pulse {
 	0%,
 	100% {
-		transform: scale(1);
-		box-shadow: 5px 8px 12px #48221126;
+		scale: 0.82;
 	}
-	45% {
-		transform: scale(1.055);
-		box-shadow: 5px 10px 24px #a85b3444;
+	50% {
+		scale: 1.12;
 	}
 }
 @keyframes story-button-ripple {
@@ -3304,7 +3327,18 @@ details p {
 	.countdown strong .outgoing {
 		display: none;
 	}
-	.active .keepsake-details,
+	.active
+		:is(
+			.keepsake-details,
+			.next-link,
+			.pill,
+			.outline-button,
+			.text-button,
+			.open-label
+		),
+	.story-navigation .nav-arrow,
+	dialog[open] :is(.pill, .outline-button, .text-button),
+	.active .movie-envelope:not(:disabled) .wax-seal,
 	.active .keepsake-details::after {
 		animation: none;
 	}
