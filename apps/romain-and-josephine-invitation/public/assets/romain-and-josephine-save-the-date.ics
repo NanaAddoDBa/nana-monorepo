@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Romain and Josephine//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:romain-josephine-20270109@wedding-invitation.local
+DTSTAMP:20261204T094813Z
+DTSTART:20270109T080000Z
+SUMMARY:Romain and Josephine - Save the Date
+LOCATION:Teshie Camp Appiah Mess
+DESCRIPTION:The union of Augustus Romain Bampoe Addo and Josephine
+  Asampong. Formal invitation to follow. Ecclesiastes 3:11.
+URL:https://maps.app.goo.gl/4MBoLBPckzoavvo46
+GEO:5.5758116;-0.120851
+END:VEVENT
+END:VCALENDAR

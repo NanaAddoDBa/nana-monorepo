@@ -1,0 +1,86 @@
+[
+	{
+		"path": "assets/bless-the-broken-road.mp3",
+		"sha256": "c32d68d5810145b3d88c9ce0fa21d434392a1a650f3a198123ec1ef25553f31e"
+	},
+	{
+		"path": "assets/cream-paper-background.png",
+		"sha256": "af702f214b4fe1766af64b2d4d996bc4e553e49e9ce2052d62db9b25089df40b"
+	},
+	{
+		"path": "assets/flowers.png",
+		"sha256": "d4bf4ecc830d9ac6e08a537e7078871c9ac50b7e42ca40948f21f13f4d648ba8"
+	},
+	{
+		"path": "assets/heart-fill.svg",
+		"sha256": "ec1c675a5d818ab7364692d6310f03f9a53d70c656d85629e0ba2288f5e4c86c"
+	},
+	{
+		"path": "assets/heart.svg",
+		"sha256": "47b4fadc15306ce2c9e3673bf15e170075c262bbdc89c21e32277e3c6c2d0d80"
+	},
+	{
+		"path": "assets/ivory-orange-floral-background.png",
+		"sha256": "2ed42b8722d7c83e897bdcb9dc2cf32b44f66de608326bb32602545a469a3536"
+	},
+	{
+		"path": "assets/paper.png",
+		"sha256": "a93780594e1c4e74d8e52606da9b4b06950eed9ffe5a8a6981b8fca56c2858f0"
+	},
+	{
+		"path": "assets/photos/pgy14.jpg",
+		"sha256": "aaa6b7201a24a48733a9861fc8bd684fca11b971206551ef50070e6764739ccd"
+	},
+	{
+		"path": "assets/photos/pgy17.jpg",
+		"sha256": "09ee8e34d9d43968adc94d81968c1853a6a52fd1e1ddad22e4ee0753764f9cb4"
+	},
+	{
+		"path": "assets/photos/pgy18iii.jpg",
+		"sha256": "dbdbb585de92fd967f136f3141a51d7e1a371dbcdb6669bf418b2f5ba7292413"
+	},
+	{
+		"path": "assets/photos/pgy7jpg.jpg",
+		"sha256": "c939d1acfb274654d8129078145cae25b8c7a68dfe58bdd5acb44e63e87b4081"
+	},
+	{
+		"path": "assets/photos/pgy8.jpg",
+		"sha256": "329b1b8c9306c459dd618b494f53af735496a4d51d546dadcc4f1969e09adeae"
+	},
+	{
+		"path": "assets/photos/pgy9i.jpg",
+		"sha256": "8d22dcd2b092b4f9d3d793e60e73a9bfc9ee0e52babbd8168d436959f839466f"
+	},
+	{
+		"path": "assets/reference/0847ad2f280ad561432c8627b0b1eccd.svg",
+		"sha256": "df877aa2963879c7c220d94674bfef874b5a3650694ccf7c1d10099a5e9c15c6"
+	},
+	{
+		"path": "assets/reference/3e379aaba5a0c231d02e4a50b5331459.svg",
+		"sha256": "18a7ad87afe3431d43ae7bd0abbdbac8800867dc053a227f847d3f6ceeee9b67"
+	},
+	{
+		"path": "assets/reference/fe7e5da1d8cf10406b28c71dd72446f9.svg",
+		"sha256": "1e5e840c571fdb2937eb94fa642f14a59b9794c850df9792b28def1954baf6dd"
+	},
+	{
+		"path": "assets/romain-and-josephine-save-the-date.ics",
+		"sha256": "c52e3336bd2b6e1ba4d94992c8a1c2b433cf59a73a0ef10b7f384de670a6a3f7"
+	},
+	{
+		"path": "assets/script.woff",
+		"sha256": "f0563c68735ccb405ce893fca125aafbd955db949d434e8a45bde777df73eaba"
+	},
+	{
+		"path": "assets/seal.png",
+		"sha256": "45e8525d1d565f7adcf079595f0cb284d0b9d612def9a06e940f24a79cdfa32f"
+	},
+	{
+		"path": "assets/serif-italic.woff",
+		"sha256": "5e61a1c588e8cc1665a4de4370bed09b293c0676be07331a208746ffe0e77021"
+	},
+	{
+		"path": "assets/serif.woff",
+		"sha256": "457f471f0e44f0e1e54c908989d21d80536f55482c8d73aa24549791734c9799"
+	}
+]
