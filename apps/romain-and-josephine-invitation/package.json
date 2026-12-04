@@ -1,0 +1,21 @@
+{
+	"name": "romain-and-josephine-invitation",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"dev": "python -m http.server 4393 --bind 127.0.0.1 --directory public",
+		"check": "node --check public/story.js && node scripts/validate.mjs",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"build": "node scripts/build.mjs",
+		"ci": "npm run format:check && npm run check && npm run build",
+		"deploy": "npx --yes firebase-tools@15.38.1 deploy --only hosting"
+	},
+	"devDependencies": {
+		"prettier": "3.7.4"
+	}
+}

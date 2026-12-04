@@ -1,0 +1,24 @@
+{
+	"hosting": {
+		"site": "romain-and-josephine-2027",
+		"public": "dist",
+		"ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+		"predeploy": ["npm run ci"],
+		"headers": [
+			{
+				"source": "**",
+				"headers": [
+					{ "key": "X-Content-Type-Options", "value": "nosniff" },
+					{
+						"key": "Referrer-Policy",
+						"value": "strict-origin-when-cross-origin"
+					},
+					{
+						"key": "Cache-Control",
+						"value": "public, max-age=0, must-revalidate"
+					}
+				]
+			}
+		]
+	}
+}

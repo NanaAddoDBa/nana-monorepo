@@ -72,6 +72,15 @@ The Threads of Gold ecommerce platform is maintained in [its own repository](htt
 
 After cloning, initialize the submodule with `git submodule update --init --recursive`.
 
+### `apps/romain-and-josephine-invitation`
+
+A static wedding invitation with an envelope reveal, interactive story, live
+countdown, programme and RSVP review. Original couple photographs and a supplied
+background soundtrack accompany the journey. The app is validated by the central
+pipeline and hosted separately on Firebase Hosting. See the
+[invitation README](apps/romain-and-josephine-invitation/README.md) for local
+development and deployment commands.
+
 ## Planned Infrastructure
 
 The repository includes reusable Google Cloud Run infrastructure:
