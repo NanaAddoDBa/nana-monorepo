@@ -358,14 +358,13 @@ function updateCountdown() {
 // A confirmed recipient enables the RSVP form.
 const rsvpContact = {
 	email: "afyapeggyaddo@gmail.com",
-	whatsapp: "233244503487",
 };
-const rsvpEnabled = Boolean(rsvpContact.email || rsvpContact.whatsapp);
+const rsvpEnabled = Boolean(rsvpContact.email);
 document.querySelector("#rsvp-pending").hidden = rsvpEnabled;
 document.querySelector("#rsvp-form").hidden = !rsvpEnabled;
 if (rsvpEnabled) {
 	document.querySelector("#rsvp-delivery-note").textContent =
-		"Review your response, then choose WhatsApp or email to send it.";
+		"Review your response, then send it by email.";
 	document.querySelector("#rsvp-form").addEventListener("submit", (event) => {
 		event.preventDefault();
 		const form = event.currentTarget;
@@ -383,15 +382,13 @@ if (rsvpEnabled) {
 		const message = `RSVP — Romain & Josephine\nJanuary 9th, 2027\n\nName: ${name}\nResponse: ${fields.get("attendance")}${song ? `\nSong request: ${song}` : ""}`;
 		document.querySelector("#rsvp-message").textContent = message;
 		const subject = "RSVP — Romain & Josephine";
-		const whatsapp = document.querySelector("#rsvp-whatsapp");
-		whatsapp.href = `https://wa.me/${rsvpContact.whatsapp}?text=${encodeURIComponent(message)}`;
 		document.querySelector("#rsvp-email").href =
 			`mailto:${rsvpContact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
 		document.querySelector("#rsvp-gmail").href =
 			`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(rsvpContact.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
 		form.hidden = true;
 		document.querySelector("#rsvp-review").hidden = false;
-		whatsapp.focus();
+		document.querySelector("#rsvp-email").focus();
 	});
 	document
 		.querySelector("#guest-name")

@@ -73,6 +73,6 @@ The extracted components are stored separately from the six original photographs
 ## RSVP and event details
 
 Guests enter their name, attendance and an optional song, review their response,
-then choose WhatsApp or email to send it. There is no server-side submission
+then send it through their email app or Gmail. No phone number or WhatsApp contact is published by the invitation. There is no server-side submission
 storage or automatic message sending. Programme details beyond the confirmed
 start time remain pending the formal invitation.
