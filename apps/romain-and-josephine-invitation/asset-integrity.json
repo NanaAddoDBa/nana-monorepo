@@ -98,5 +98,9 @@
 	{
 		"path": "assets/serif.woff",
 		"sha256": "457f471f0e44f0e1e54c908989d21d80536f55482c8d73aa24549791734c9799"
+	},
+	{
+		"path": "assets/wedding-social-preview.jpg",
+		"sha256": "931a6624a1d55ce87e3c466b6155c1a7e1785881673cee4ceb5a12b33505df8f"
 	}
 ]
