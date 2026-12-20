@@ -48,7 +48,7 @@
       "Motion",
       "React Router"
     ],
-    "version": "880a62482082f642737f5c7116210f8880a372b5b590fd49f77b1361c7a1b7d7"
+    "version": "a9e1616a3c367edf9b4d07ed2e8922c48a586f07e3e11a21bdefe7ecc42f6eea"
   },
   "sales-support": {
     "summary": "Take over a sample support chat while an AI assistant drafts a reply to a shopper. See how a staff reply blocks the pending draft. Hand the chat back without sending the old message.",
