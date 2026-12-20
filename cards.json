@@ -1,0 +1,12 @@
+{
+  "aventra": {
+    "summary": "Aventra — a curated car rental browsing and request experience.",
+    "techStack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS"
+    ],
+    "version": "d9152e18a6d331d633bf717f9339dbfb0371ced90cc46902522209ba80043cdb"
+  }
+}
