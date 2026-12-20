@@ -4,9 +4,14 @@ import { servePreview } from "@/lib/projectPreviews"
 const images = projectsData.items.map(({ preview }) => preview.image)
 
 export async function GET(
-	_request: Request,
+	request: Request,
 	{ params }: { params: Promise<{ file: string }> }
 ) {
 	const { file } = await params
-	return servePreview(file, images)
+	return servePreview(
+		file,
+		images,
+		fetch,
+		new URL(request.url).searchParams.get("v")
+	)
 }
