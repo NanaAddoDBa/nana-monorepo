@@ -31,6 +31,8 @@
       "NestJS",
       "Prisma",
       "PostgreSQL",
+      "helmet",
+      "rxjs",
       "D3.js",
       "Tailwind CSS"
     ],
