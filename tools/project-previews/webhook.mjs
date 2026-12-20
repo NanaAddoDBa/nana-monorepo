@@ -174,9 +174,55 @@ export async function receive(request, env, cache, notify = dispatch) {
 	return respond(202)
 }
 
+// Publish one complete gallery after the asset branch accepts the commit.
+// The credential for this endpoint is separate from all repository signing keys.
+export async function gallery(request, env) {
+	if (request.method === "GET") {
+		const data = await env.GALLERY.get("current", { cacheTtl: 30 })
+		if (!data) return respond(404)
+		return new Response(data, {
+			headers: {
+				"Content-Type": "application/json",
+				"Cache-Control": "no-store",
+			},
+		})
+	}
+	if (request.method !== "POST") return respond(405)
+	if (!env.PUBLISH_KEY || !request.headers.has("X-Gallery-Signature"))
+		return respond(401)
+	if (Number(request.headers.get("content-length")) > 32768)
+		return respond(413)
+	const data = await request.arrayBuffer()
+	if (data.byteLength > 32768) return respond(413)
+	if (
+		!(await signed(
+			data,
+			request.headers.get("X-Gallery-Signature"),
+			env.PUBLISH_KEY,
+		))
+	)
+		return respond(401)
+	const text = new TextDecoder().decode(data)
+	const { commit, cards, time } = JSON.parse(text)
+	if (
+		!/^[a-f0-9]{40}$/.test(commit) ||
+		!Number.isSafeInteger(time) ||
+		Math.abs(time - Date.now()) > 60000 ||
+		!cards ||
+		typeof cards !== "object" ||
+		Array.isArray(cards) ||
+		!Object.keys(cards).length
+	)
+		return respond(400)
+	await env.GALLERY.put("current", text, { expirationTtl: 172800 })
+	return respond(204)
+}
+
 export default {
 	async fetch(request, env) {
 		try {
+			if (new URL(request.url).pathname === "/gallery")
+				return await gallery(request, env)
 			return await receive(request, env, caches.default)
 		} catch {
 			return respond(502)
