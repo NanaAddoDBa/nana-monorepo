@@ -1,0 +1,4 @@
+{
+	"summary": "Filter a sample fleet by location, transmission and daily rate. Save cars, compare rental estimates for your dates and prepare an enquiry for the rental team.",
+	"techStack": ["React", "TypeScript", "React Router", "Tailwind CSS", "Vite"]
+}
