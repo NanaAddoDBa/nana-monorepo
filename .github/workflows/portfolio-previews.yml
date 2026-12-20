@@ -118,6 +118,10 @@ jobs:
                   git show -s --format='%H %an <%ae> | %cn <%ce>%n%B%n%(trailers)' HEAD
                   test "$(git show -s --format='%an <%ae>|%cn <%ce>|%B' HEAD)" = "$identity|$identity|$message"
                   git push origin HEAD:refs/heads/portfolio-previews
+            - name: Announce the published gallery revision
+              env:
+                  PREVIEW_PUBLISH_KEY: ${{ secrets.PREVIEW_PUBLISH_KEY }}
+              run: node announce.mjs
 
     report:
         needs: capture

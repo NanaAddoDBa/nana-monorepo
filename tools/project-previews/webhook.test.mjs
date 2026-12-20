@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { createHmac, randomBytes, generateKeyPairSync } from "node:crypto"
-import { receive, dispatch } from "./webhook.mjs"
+import { receive, dispatch, gallery } from "./webhook.mjs"
 
 const rule = {
 	project: "aventra",
@@ -28,6 +28,42 @@ const payload = {
 	},
 }
 const env = { ROUTES: JSON.stringify({ 123: rule }) }
+
+test("gallery announcements require a fresh signature and return the exact published revision", async () => {
+	const kv = new Map()
+	const bindings = {
+		PUBLISH_KEY: rule.secret,
+		GALLERY: {
+			get: (key) => kv.get(key),
+			put: (key, text) => kv.set(key, text),
+		},
+	}
+	const url = "https://example.org/gallery"
+	const publish = async (time, secret) => {
+		const body = JSON.stringify({
+			time,
+			commit: "b".repeat(40),
+			cards: { aventra: {} },
+		})
+		const signature = createHmac("sha256", secret)
+			.update(body)
+			.digest("hex")
+		const req = new Request(url, {
+			method: "POST",
+			body,
+			headers: { "X-Gallery-Signature": "sha256=" + signature },
+		})
+		return (await gallery(req, bindings)).status
+	}
+	assert.equal(await publish(Date.now(), "bad"), 401)
+	assert.equal(await publish(0, rule.secret), 400)
+	assert.equal((await gallery(new Request(url), bindings)).status, 404)
+	assert.equal(await publish(Date.now(), rule.secret), 204)
+	assert.equal(
+		(await (await gallery(new Request(url), bindings)).json()).commit,
+		"b".repeat(40),
+	)
+})
 function send(
 	data,
 	notify,
