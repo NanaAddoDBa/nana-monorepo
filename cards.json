@@ -44,7 +44,7 @@
     "version": "e63fa31b1d9eb4cbbf4046e3399dc5ffe5257d6912b580c1bd58d62f01711dfd"
   },
   "sales-support": {
-    "summary": "Take over a sample chat while an AI assistant drafts a reply to a shopper. The demo shows how staff can respond and hand the chat back without sending the outdated draft.",
+    "summary": "Take over a sample support chat while an AI assistant drafts a reply to a shopper. See how a staff reply blocks the pending draft. Hand the chat back without sending the old message.",
     "techStack": [
       "JavaScript",
       "HTML",
