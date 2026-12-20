@@ -8,7 +8,7 @@ A personal portfolio built with Next.js App Router, React, TypeScript, Tailwind 
 - Curated frontend and applied AI projects with clear thesis and prototype labels
 - Dark and light theme support
 - Contact form with shared client/server validation
-- Frontend Engineer and AI Engineer CV downloads (English PDFs)
+- Frontend Engineer and AI Application Engineer CV downloads (English PDFs)
 
 ## Tech Stack
 
@@ -43,7 +43,7 @@ pnpm build
 
 ## Portfolio content and CVs
 
-The public portfolio uses the supplied Frontend Engineer and AI Engineer CVs
+The public portfolio uses the supplied Frontend Engineer and AI Application Engineer CVs
 as the source for experience, education, languages and selected projects.
 Content lives in `data/`; keep dates, role labels and prototype status aligned
 when replacing the PDFs.
