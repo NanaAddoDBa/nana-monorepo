@@ -41,7 +41,7 @@
       "PostgreSQL",
       "Tailwind CSS"
     ],
-    "version": "b55479bcc6bf0fa260074b41ee73de4c60328a9981dbab9ec0de2b85967fced2"
+    "version": "38c8e256d6b9876b1dd6fead127f2ddf93c93830b954ab737d0f3c36cc0bf6ee"
   },
   "sales-support": {
     "summary": "Explore how AI Sales & Customer Support handles a staff handoff when an automated reply is already in progress.",
