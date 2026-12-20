@@ -55,13 +55,13 @@
     "version": "4e0e4b38aa4f8b4f33380989b16e4a8ed96894555ab8a0b7f6fe19fadc864e9d"
   },
   "vee-show-gh": {
-    "summary": "Watch thoughtful conversations on relationships, culture, lifestyle and everyday life with Victoria Sequence.",
+    "summary": "Viewers can search interviews and Shorts, submit a story or ask the host a question. A private editorial studio lets the team review submissions, publish articles and update the homepage.",
     "techStack": [
       "React",
       "TypeScript",
       "NestJS",
-      "Firebase",
-      "Tailwind CSS"
+      "Firestore",
+      "YouTube Data API"
     ],
     "version": "e29b9b04599488299577e69d936fc1dda3c9b90370000457bacd4f5ad8e8a053"
   }
