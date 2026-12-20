@@ -33,15 +33,16 @@
     "version": "13d2fd5070277dc617e9753eba764950187b86f1cc28d893ce1d0ad6532c69b7"
   },
   "my-flashcards": {
-    "summary": "Learners reveal each answer and rate how well they remembered it. A spaced repetition scheduler brings difficult cards back sooner and increases the interval as recall improves.",
+    "summary": "Study a deck one card at a time and rate each answer. Spaced repetition brings difficult cards back sooner. Review past sessions in your study history.",
     "techStack": [
       "React",
       "JavaScript",
       "Vite",
       "Tailwind CSS",
-      "Motion"
+      "Motion",
+      "React Router"
     ],
-    "version": "e63fa31b1d9eb4cbbf4046e3399dc5ffe5257d6912b580c1bd58d62f01711dfd"
+    "version": "880a62482082f642737f5c7116210f8880a372b5b590fd49f77b1361c7a1b7d7"
   },
   "sales-support": {
     "summary": "Take over a sample support chat while an AI assistant drafts a reply to a shopper. See how a staff reply blocks the pending draft. Hand the chat back without sending the old message.",
