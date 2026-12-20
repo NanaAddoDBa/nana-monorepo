@@ -1,13 +1,12 @@
 {
   "ahoofe-nkuto": {
-    "summary": "Explore Ghanaian face, body, hair, bath and hand care. Compare textures, ingredients and fragrances, from familiar nkuto to coconut butter.",
+    "summary": "Explore the ingredients in a Ghanaian skincare range through short films, compare fragrances and build a body care routine. The simulated checkout estimates delivery fees by region.",
     "techStack": [
       "Next.js",
-      "TypeScript",
-      "Blender",
-      "GSAP",
       "React",
-      "Tailwind CSS"
+      "TypeScript",
+      "GSAP",
+      "Firebase Hosting"
     ],
     "version": "21b17c7c16864d9801223698e2bbc73b1570f3c5d334a96fcb97e909fe94520c"
   },
