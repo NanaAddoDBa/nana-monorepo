@@ -1,0 +1,13 @@
+{
+	"name": "portfolio-project-previews",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"test": "node --experimental-strip-types --test previews.test.mjs",
+		"capture": "node --experimental-strip-types capture.mjs"
+	},
+	"dependencies": {
+		"playwright": "1.62.1",
+		"sharp": "0.35.5"
+	}
+}

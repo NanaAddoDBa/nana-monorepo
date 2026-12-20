@@ -34,7 +34,10 @@ export function ProjectCard({ project }: Readonly<{ project: HostedProject }>) {
 			>
 				<div className="overflow-hidden rounded-t-2xl border-b border-border bg-muted">
 					<Image
-						src={preview.image}
+						src={preview.image.replace(
+							"/images/projects/",
+							"/api/project-previews/"
+						)}
 						alt={preview.alt}
 						width={1360}
 						height={850}

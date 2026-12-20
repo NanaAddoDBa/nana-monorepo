@@ -1,0 +1,134 @@
+name: Refresh portfolio screenshots
+
+on:
+    schedule:
+        - cron: "41 3 * * *"
+    repository_dispatch:
+        types: [project-deployed]
+    workflow_dispatch:
+        inputs:
+            projects:
+                description: Comma-separated project keys or all
+                type: string
+                default: all
+                required: true
+    pull_request:
+        branches: [main]
+        paths:
+            - "tools/project-previews/**"
+            - "apps/nana-portfolio/data/projectsData.ts"
+            - "apps/nana-portfolio/lib/projectPreviews.ts"
+            - "apps/nana-portfolio/app/api/project-previews/**"
+            - ".github/workflows/portfolio-*.yml"
+
+permissions:
+    contents: read
+
+concurrency:
+    group: portfolio-screenshots-${{ github.ref }}
+    queue: max
+
+defaults:
+    run:
+        working-directory: tools/project-previews
+
+jobs:
+    capture:
+        if: >-
+            github.event_name == 'pull_request' ||
+            (github.repository == 'NanaAddoDBa/nana-monorepo' && github.ref == 'refs/heads/main')
+        runs-on: ubuntu-latest
+        timeout-minutes: 18
+        outputs:
+            count: ${{ steps.render.outputs.count }}
+            outcome: ${{ steps.render.outcome }}
+            failed: ${{ steps.render.outputs.failed }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 24
+                  package-manager-cache: false
+            - run: npm ci --ignore-scripts --no-audit --no-fund
+            - run: npm test
+            - name: Install Chromium
+              if: github.event_name != 'pull_request'
+              run: npx --no-install playwright install --with-deps chromium
+            - name: Capture public pages
+              if: github.event_name != 'pull_request'
+              id: render
+              continue-on-error: true
+              env:
+                  PREVIEW_OUTPUT: ${{ runner.temp }}/screenshots
+                  PREVIEW_PROJECTS: ${{ inputs.projects || github.event.client_payload.project || (github.event_name == 'schedule' && 'all') || 'invalid' }}
+              run: npm run capture
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              if: steps.render.outputs.count > 0
+              with:
+                  name: screenshots
+                  path: ${{ runner.temp }}/screenshots
+                  if-no-files-found: error
+                  retention-days: 1
+
+    publish:
+        needs: capture
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.capture.outputs.count > 0
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+                  sparse-checkout: |
+                      tools/project-previews
+                      apps/nana-portfolio/data
+                      apps/nana-portfolio/lib
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: portfolio-previews
+                  path: tools/project-previews/published
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 24
+                  package-manager-cache: false
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: screenshots
+                  path: tools/project-previews/candidates
+            - run: node --experimental-strip-types publish.mjs
+            - name: Publish only validated screenshots and release markers
+              working-directory: tools/project-previews/published
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  test "$(git branch --show-current)" = portfolio-previews
+                  git add -- releases.json '*.webp'
+                  if git diff --cached --quiet; then exit 0; fi
+                  git config --local user.name NanaAddoDBA
+                  git config --local user.email nanaaddoldoe@gmail.com
+                  identity="NanaAddoDBA <nanaaddoldoe@gmail.com>"
+                  [[ "$(git var GIT_AUTHOR_IDENT)" == "$identity "* ]]
+                  [[ "$(git var GIT_COMMITTER_IDENT)" == "$identity "* ]]
+                  message="chore: refresh hosted project previews"
+                  git commit -m "$message"
+                  git show -s --format='%H %an <%ae> | %cn <%ce>%n%B%n%(trailers)' HEAD
+                  test "$(git show -s --format='%an <%ae>|%cn <%ce>|%B' HEAD)" = "$identity|$identity|$message"
+                  git push origin HEAD:refs/heads/portfolio-previews
+
+    report:
+        needs: capture
+        if: needs.capture.outputs.outcome == 'failure'
+        runs-on: ubuntu-latest
+        permissions: {}
+        steps:
+            - name: Report unsuccessful captures
+              working-directory: .
+              env:
+                  FAILED: ${{ needs.capture.outputs.failed }}
+              run: |
+                  echo "Previous images retained for: $FAILED"
+                  exit 1

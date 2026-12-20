@@ -1,0 +1,59 @@
+name: Check hosted project deployments
+
+on:
+    schedule:
+        - cron: "7,22,37,52 * * * *"
+    workflow_run:
+        workflows: ["Aventra / Publish rent-car-react"]
+        types: [completed]
+        branches: [main]
+    push:
+        branches: [main]
+        paths:
+            - "apps/nana-portfolio/data/projectsData.ts"
+            - "tools/project-previews/**"
+            - ".github/workflows/portfolio-deployments.yml"
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    actions: write
+
+concurrency:
+    group: portfolio-deployment-check
+    cancel-in-progress: false
+
+jobs:
+    check:
+        if: >-
+            github.repository == 'NanaAddoDBa/nana-monorepo' &&
+            github.ref == 'refs/heads/main' &&
+            (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+                  sparse-checkout: |
+                      tools/project-previews
+                      apps/nana-portfolio/data
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: portfolio-previews
+                  path: tools/project-previews/published
+                  persist-credentials: false
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 24
+                  package-manager-cache: false
+            - name: Compare live releases with published captures
+              id: releases
+              working-directory: tools/project-previews
+              run: node --experimental-strip-types watch.mjs
+            - name: Request screenshots for new deployments
+              if: steps.releases.outputs.changed != ''
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  PROJECTS: ${{ steps.releases.outputs.changed }}
+              run: gh workflow run portfolio-previews.yml --repo "$GITHUB_REPOSITORY" --ref main -f projects="$PROJECTS"
