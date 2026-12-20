@@ -2,6 +2,7 @@ import Image from "next/image"
 import { ArrowUpRight, Code2, LockKeyhole } from "lucide-react"
 
 import type { HostedProject, ProjectItem } from "@/types/projectsSectionTypes"
+import type { ProjectDetails } from "@/lib/projectPreviews"
 
 function Technologies({ stack }: Readonly<{ stack: string[] }>) {
 	return (
@@ -16,8 +17,15 @@ function Technologies({ stack }: Readonly<{ stack: string[] }>) {
 	)
 }
 
-export function ProjectCard({ project }: Readonly<{ project: HostedProject }>) {
+export function ProjectCard({
+	project,
+	card,
+}: Readonly<{
+	project: HostedProject
+	card?: ProjectDetails & { version: string }
+}>) {
 	const { id, title, preview, repository } = project
+	const { summary, techStack } = card ?? project
 
 	return (
 		<article
@@ -34,10 +42,12 @@ export function ProjectCard({ project }: Readonly<{ project: HostedProject }>) {
 			>
 				<div className="overflow-hidden rounded-t-2xl border-b border-border bg-muted">
 					<Image
-						src={preview.image.replace(
-							"/images/projects/",
-							"/api/project-previews/"
-						)}
+						src={
+							preview.image.replace(
+								"/images/projects/",
+								"/api/project-previews/"
+							) + (card ? "?v=" + card.version : "")
+						}
 						alt={preview.alt}
 						width={1360}
 						height={850}
@@ -56,10 +66,10 @@ export function ProjectCard({ project }: Readonly<{ project: HostedProject }>) {
 						{title}
 					</h3>
 					<p className="text-sm leading-6 text-muted-foreground lg:text-base lg:leading-7">
-						{project.summary}
+						{summary}
 					</p>
 					<div className="mt-auto pt-2">
-						<Technologies stack={project.techStack} />
+						<Technologies stack={techStack} />
 					</div>
 				</div>
 				<span className="mx-5 flex min-h-15 items-center gap-1.5 border-t border-border pr-28 text-sm font-bold text-primary group-hover:underline group-hover:underline-offset-4 lg:mx-6">

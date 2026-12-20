@@ -6,6 +6,7 @@ import { chromium } from "playwright"
 import sharp from "sharp"
 import { projects, selectProjects } from "./catalog.mjs"
 import { releaseId } from "./releases.mjs"
+import { collectDetails } from "./details.mjs"
 
 const viewport = { width: 1360, height: 850 }
 const titles = {
@@ -100,13 +101,15 @@ async function capture(browser, key) {
 				)
 			}),
 		)
-		return await encodePreview(
+		const details = await collectDetails(page, key)
+		const image = await encodePreview(
 			await page.screenshot({
 				animations: "disabled",
 				caret: "hide",
 				timeout: 15000,
 			}),
 		)
+		return { image, details }
 	} finally {
 		await page.close()
 	}
@@ -128,6 +131,7 @@ async function main() {
 	await mkdir(output, { recursive: true })
 	const browser = await chromium.launch()
 	const releases = {}
+	const cards = {}
 	try {
 		for (const key of selected) {
 			for (let attempt = 1; attempt <= 2; attempt++) {
@@ -135,9 +139,10 @@ async function main() {
 					const { release, bytes } = await record(key, (project) =>
 						capture(browser, project),
 					)
-					await writeFile(resolve(output, key + ".webp"), bytes)
+					await writeFile(resolve(output, key + ".webp"), bytes.image)
+					cards[key] = bytes.details
 					releases[key] = release
-					console.log(key, bytes.length, "bytes")
+					console.log(key, bytes.image.length, "bytes")
 					break
 				} catch (error) {
 					console.warn(
@@ -155,6 +160,7 @@ async function main() {
 		await browser.close()
 	}
 	await writeFile(resolve(output, "releases.json"), JSON.stringify(releases))
+	await writeFile(resolve(output, "cards.json"), JSON.stringify(cards))
 	const captured = Object.keys(releases)
 	const failed = selected.filter((key) => !captured.includes(key))
 	if (process.env.GITHUB_OUTPUT)

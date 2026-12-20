@@ -73,6 +73,19 @@ gallery does not need a GitHub token or access to private source code.
 
 ### Automatic updates
 
+Successful deployment notifications reach the webhook receiver in
+`tools/project-previews/webhook.mjs`. Its private routing configuration maps
+each repository ID to a signing secret, environment, ref, destination and
+gallery key. The receiver checks the signature and the deployment status,
+discards stale and duplicate events, then requests one project on main. The
+private dispatch app requires Actions write access only on this repository.
+Keep `KEY`, `CLIENT_ID` and `ROUTES` in the receiver's encrypted secret bindings.
+Never put repository credentials or source URLs in the published cards.
+
+For the storefront, the verified Firebase preview publisher records a
+`firebase-preview` deployment. Uploads outside that publisher and changes
+that produce no deployment event are picked up by the scheduled checks.
+
 - **Check hosted project deployments** checks the live URLs at minutes 07, 22,
   37 and 52 of each hour, after the Aventra publish workflow succeeds, and
   when the gallery or capture tooling changes on main. It compares each URL,
@@ -88,12 +101,33 @@ gallery does not need a GitHub token or access to private source code.
   sample dashboard. A failed page or a deployment in progress leaves the last
   good image and release marker in place. Successful captures can still publish.
 - The publisher updates only the `portfolio-previews` branch. It stores WebP
-  files and `releases.json`. To bootstrap a new branch, seed the fallback
+  files, `cards.json` and `releases.json`. To bootstrap a new branch, seed the fallback
   images at its root and run the deployment check. A missing manifest marks
   every project for capture.
 - The website serves allowlisted images via `/api/project-previews/[file]`.
-  Hosting and browser caches can take several minutes to update. An invalid or
+  Each new image gets a versioned URL. The portfolio reads the published
+  gallery on page load with a 30-second cache window. An invalid or
   unavailable file redirects to the bundled fallback. No app rebuild is needed.
+
+### Project descriptions and technologies
+
+The capture reads the live page description and checks the rendered site
+for supported technologies. It keeps the catalog description when the page
+doesn't publish usable copy and keeps existing backend technologies that
+the public page cannot identify. To fully replace the stack, including removed
+or server-side tools, publish `portfolio.json` beside the site's home page.
+Only the description and technologies can change through this file.
+
+```json
+{
+	"summary": "Compare rental cars by location, daily price and transmission.",
+	"techStack": ["React", "TypeScript", "Vite", "Tailwind CSS"]
+}
+```
+
+Equivalent HTML meta names are `portfolio:description` and `portfolio:stack`
+(comma-separated). Standard description and Open Graph tags are fallbacks.
+Use 25–280 characters of plain text and up to ten unique technology labels.
 
 From the repository root, use Node 24 to test and preview captures locally.
 

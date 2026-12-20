@@ -3,7 +3,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"test": "node --experimental-strip-types --test previews.test.mjs",
+		"test": "node --experimental-strip-types --test previews.test.mjs webhook.test.mjs",
 		"capture": "node --experimental-strip-types capture.mjs"
 	},
 	"dependencies": {

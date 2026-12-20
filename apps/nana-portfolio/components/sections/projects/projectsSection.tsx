@@ -2,9 +2,13 @@ import { ArrowUpRight } from "lucide-react"
 
 import { SectionShell } from "@/components/shared/sectionShell"
 import { projectsData } from "@/data/projectsData"
+import { connection } from "next/server"
+import { publishedCards } from "@/lib/projectPreviews"
 import { ProjectCard, ProjectSummary } from "./projectsCard"
 
-export function ProjectsSection() {
+export async function ProjectsSection() {
+	await connection()
+	const cards = await publishedCards()
 	return (
 		<SectionShell
 			id="projects"
@@ -42,6 +46,7 @@ export function ProjectsSection() {
 					<ProjectCard
 						key={project.id}
 						project={project}
+						card={cards.get(project.preview.image)}
 					/>
 				))}
 			</div>
