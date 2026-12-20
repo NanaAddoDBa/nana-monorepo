@@ -44,11 +44,12 @@
     "version": "38c8e256d6b9876b1dd6fead127f2ddf93c93830b954ab737d0f3c36cc0bf6ee"
   },
   "sales-support": {
-    "summary": "Explore how AI Sales & Customer Support handles a staff handoff when an automated reply is already in progress.",
+    "summary": "Take over a sample chat while an AI assistant drafts a reply to a shopper. The demo shows how staff can respond and hand the chat back without sending the outdated draft.",
     "techStack": [
-      "React",
-      "TypeScript",
-      "Vite"
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "SVG"
     ],
     "version": "4e0e4b38aa4f8b4f33380989b16e4a8ed96894555ab8a0b7f6fe19fadc864e9d"
   },
