@@ -22,13 +22,15 @@
     "version": "d9152e18a6d331d633bf717f9339dbfb0371ced90cc46902522209ba80043cdb"
   },
   "expense-tracker": {
-    "summary": "Track cash flow, compare spending with category budgets and follow savings goals. The full app supports read-only bank imports. The public demo stores sample transactions in the browser.",
+    "summary": "Use sample transactions in your browser to track cash flow, compare spending with budgets, and follow savings goals. The full app also supports read-only bank imports.",
     "techStack": [
       "React",
       "TypeScript",
       "NestJS",
       "Prisma",
-      "PostgreSQL"
+      "PostgreSQL",
+      "D3.js",
+      "Tailwind CSS"
     ],
     "version": "13d2fd5070277dc617e9753eba764950187b86f1cc28d893ce1d0ad6532c69b7"
   },
