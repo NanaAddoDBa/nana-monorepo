@@ -1,14 +1,16 @@
 {
   "ahoofe-nkuto": {
-    "summary": "Explore the ingredients in a Ghanaian skincare range through short films, compare fragrances and build a body care routine. The simulated checkout estimates delivery fees by region.",
+    "summary": "Explore the botanical ingredients in a Ghanaian skincare range. Build a body care routine and save products for later. A simulated checkout estimates delivery fees by region. Shoppers can also browse the catalogue by preference.",
     "techStack": [
       "Next.js",
       "React",
       "TypeScript",
       "GSAP",
-      "Firebase Hosting"
+      "Firebase Hosting",
+      "Tailwind CSS",
+      "Zod"
     ],
-    "version": "21b17c7c16864d9801223698e2bbc73b1570f3c5d334a96fcb97e909fe94520c"
+    "version": "4b30d985a667ea8ea00c4adabbe7460af1e118a7efa54300bbc45860948c79eb"
   },
   "aventra": {
     "summary": "Filter a sample rental fleet by location, transmission and daily rate. Save vehicles for later. Estimate the cost for your dates and prepare an enquiry for the rental team.",
