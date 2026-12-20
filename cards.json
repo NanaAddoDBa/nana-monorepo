@@ -11,7 +11,7 @@
     "version": "21b17c7c16864d9801223698e2bbc73b1570f3c5d334a96fcb97e909fe94520c"
   },
   "aventra": {
-    "summary": "Filter a sample fleet by location, transmission and daily rate. Save cars, compare rental estimates for your dates and prepare an enquiry for the rental team.",
+    "summary": "Filter a sample rental fleet by location, transmission and daily rate. Save vehicles for later. Estimate the cost for your dates and prepare an enquiry for the rental team.",
     "techStack": [
       "React",
       "TypeScript",
