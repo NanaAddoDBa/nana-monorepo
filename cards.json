@@ -8,5 +8,16 @@
       "Tailwind CSS"
     ],
     "version": "d9152e18a6d331d633bf717f9339dbfb0371ced90cc46902522209ba80043cdb"
+  },
+  "expense-tracker": {
+    "summary": "Track spending, compare expenses with monthly budgets and set savings goals. The demo keeps sample transactions in your browser.",
+    "techStack": [
+      "React",
+      "TypeScript",
+      "NestJS",
+      "Prisma",
+      "Tailwind CSS"
+    ],
+    "version": "13d2fd5070277dc617e9753eba764950187b86f1cc28d893ce1d0ad6532c69b7"
   }
 }
