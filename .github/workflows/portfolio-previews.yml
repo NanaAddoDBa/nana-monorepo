@@ -106,14 +106,14 @@ jobs:
               run: |
                   set -euo pipefail
                   test "$(git branch --show-current)" = portfolio-previews
-                  git add -- releases.json '*.webp'
+                  git add -- releases.json cards.json '*.webp'
                   if git diff --cached --quiet; then exit 0; fi
                   git config --local user.name NanaAddoDBA
                   git config --local user.email nanaaddoldoe@gmail.com
                   identity="NanaAddoDBA <nanaaddoldoe@gmail.com>"
                   [[ "$(git var GIT_AUTHOR_IDENT)" == "$identity "* ]]
                   [[ "$(git var GIT_COMMITTER_IDENT)" == "$identity "* ]]
-                  message="chore: refresh hosted project previews"
+                  message="chore: refresh hosted project details and previews"
                   git commit -m "$message"
                   git show -s --format='%H %an <%ae> | %cn <%ce>%n%B%n%(trailers)' HEAD
                   test "$(git show -s --format='%an <%ae>|%cn <%ce>|%B' HEAD)" = "$identity|$identity|$message"

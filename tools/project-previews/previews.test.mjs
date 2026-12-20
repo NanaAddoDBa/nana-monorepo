@@ -8,6 +8,8 @@ import { projects, selectProjects } from "./catalog.mjs"
 import { releaseId, changesSince } from "./releases.mjs"
 import { encodePreview, record } from "./capture.mjs"
 import { publish } from "./publish.mjs"
+import { projectDetails } from "./details.mjs"
+import { publishedCards } from "../../apps/nana-portfolio/lib/projectPreviews.ts"
 import {
 	isPreview,
 	servePreview,
@@ -125,8 +127,30 @@ test("publishing only changes validated files, preserves other sites and skips d
 	await writeFile(join(output, "vee-show-gh.webp"), image)
 	await manifest({ aventra: next })
 	await writeFile(join(input, "aventra.webp"), image)
-	assert.equal(await publish(input, output), 2)
+	const details = {
+		summary: "A public car rental experience for travellers.",
+		techStack: ["React", "TypeScript"],
+	}
+	await writeFile(
+		join(input, "cards.json"),
+		JSON.stringify({
+			aventra: { ...details, href: "https://example.com" },
+		}),
+	)
+	assert.equal(await publish(input, output), 3)
 	assert.equal(await publish(input, output), 0)
+	const first = await readFile(join(output, "cards.json"), "utf8")
+	assert(!first.includes("example.com"))
+	const index = await publishedCards(async () => new Response(first))
+	const card = index.get(fixture[0])
+	assert.deepEqual(card.techStack, details.techStack)
+	assert.match(card.version, /^[a-f0-9]{64}$/)
+	await writeFile(
+		join(input, "cards.json"),
+		JSON.stringify({ aventra: { ...details, techStack: ["<script>"] } }),
+	)
+	await assert.rejects(publish(input, output), /Invalid details/)
+	assert.equal(await readFile(join(output, "cards.json"), "utf8"), first)
 	await manifest({ "../invalid": old })
 	await assert.rejects(publish(input, output), /Invalid project/)
 	await manifest({ aventra: old })
@@ -138,6 +162,41 @@ test("publishing only changes validated files, preserves other sites and skips d
 	)
 	for (const key of ["aventra", "vee-show-gh"])
 		assert.deepEqual(await readFile(join(output, key + ".webp")), image)
+})
+
+test("published markers override the stack and invalid page text keeps the catalog summary", async () => {
+	const summary = "A new search and comparison experience for travellers."
+	const stack = ["Next.js", "TypeScript", "PostgreSQL"]
+	assert.deepEqual(
+		projectDetails(
+			"aventra",
+			{ summary: "Old" },
+			{ description: summary, techStack: stack },
+		),
+		{ summary, techStack: stack },
+	)
+	const inferred = projectDetails("aventra", {
+		summary: "<script>alert(1)</script>",
+		detected: ["Next.js"],
+	})
+	assert(inferred.techStack.includes("Next.js"))
+	assert(!inferred.techStack.includes("Vite"))
+	assert(!inferred.summary.includes("<script>"))
+	assert.throws(() =>
+		projectDetails("aventra", { summary, stack: "NestJS,NestJS" }),
+	)
+	assert.equal(
+		(await publishedCards(async () => new Response("invalid"))).size,
+		0,
+	)
+	assert.equal(
+		(
+			await publishedCards(async () => {
+				throw new Error("offline")
+			})
+		).size,
+		0,
+	)
 })
 
 test("gallery only serves a known valid screenshot and redirects to its bundled copy on failure", async () => {
