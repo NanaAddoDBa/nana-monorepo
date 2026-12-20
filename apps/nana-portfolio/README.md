@@ -5,10 +5,10 @@ A personal portfolio built with Next.js App Router, React, TypeScript, Tailwind 
 ## Features
 
 - Responsive portfolio sections for hero, about, experience, education, projects, and contact
-- Curated frontend and applied AI projects with clear thesis and prototype labels
+- Clickable screenshots for hosted projects and separate summaries for research and prototypes
 - Dark and light theme support
 - Contact form with shared client/server validation
-- Frontend Engineer and AI Engineer CV downloads (English PDFs)
+- Frontend Engineer and AI Application Engineer CV downloads (English PDFs)
 
 ## Tech Stack
 
@@ -43,7 +43,7 @@ pnpm build
 
 ## Portfolio content and CVs
 
-The public portfolio uses the supplied Frontend Engineer and AI Engineer CVs
+The public portfolio uses the supplied Frontend Engineer and AI Application Engineer CVs
 as the source for experience, education, languages and selected projects.
 Content lives in `data/`; keep dates, role labels and prototype status aligned
 when replacing the PDFs.
@@ -57,6 +57,18 @@ Update `data/cvDocumentsData.ts` when changing those paths. CV selection is
 role-based; legacy `NEXT_PUBLIC_CV_EN_*` and `NEXT_PUBLIC_CV_DE_*` environment
 variables no longer override these downloads. Older document files remain
 available for existing bookmarks, but are not offered in the interface.
+
+## Project previews
+
+Edit `data/projectsData.ts` to update the gallery. Each hosted project has a
+public HTTPS destination, an action label and a local screenshot with alt text.
+Use a 1360 × 850 WebP capture of the public site or a demo with sample data in
+`public/images/projects/`. Refresh the screenshot when the hosted UI changes.
+
+For private repositories, use `repository: { private: true }` and include only
+the public website in the preview. For public repositories, supply the GitHub
+source link separately. Put work without a public demo in `additional`. The
+gallery does not need a GitHub token or access to private source code.
 
 ## Project Structure
 

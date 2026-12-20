@@ -1,65 +1,115 @@
-import { ArrowUpRight } from "lucide-react"
-import type { ProjectItem } from "@/types/projectsSectionTypes"
+import Image from "next/image"
+import { ArrowUpRight, Code2, LockKeyhole } from "lucide-react"
 
-export function ProjectCard({ project }: Readonly<{ project: ProjectItem }>) {
-  const titleId = `${project.id}-title`
-  return (
-    <article
-      id={project.id}
-      aria-labelledby={titleId}
-      className="flex h-full scroll-mt-24 flex-col gap-5 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/40 md:p-8"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-          {project.category}
-        </span>
-        <span className="text-xs text-muted-foreground">{project.status}</span>
-      </div>
-      <div className="space-y-3">
-        <h3 id={titleId} className="font-heading text-2xl leading-snug">
-          {project.title}
-        </h3>
-        <p className="text-xs font-medium text-muted-foreground">
-          {project.organization}
-        </p>
-        <p className="text-sm leading-7 text-muted-foreground">
-          {project.summary}
-        </p>
-      </div>
-      <ul className="flex flex-wrap gap-2" aria-label="Technologies">
-        {project.techStack.map((technology) => (
-          <li
-            key={technology}
-            className="rounded-md border border-border bg-secondary/40 px-2.5 py-1 text-xs font-medium"
-          >
-            {technology}
-          </li>
-        ))}
-      </ul>
-      {project.outcomes?.length ? (
-        <ul className="list-disc space-y-2 pl-4 text-sm leading-6 text-muted-foreground marker:text-primary">
-          {project.outcomes.map((outcome) => (
-            <li key={outcome}>{outcome}</li>
-          ))}
-        </ul>
-      ) : null}
-      {project.links?.length ? (
-        <div className="mt-auto flex flex-wrap gap-4 border-t border-border pt-4">
-          {project.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-primary"
-              aria-label={`${link.label}: ${project.title}`}
-            >
-              {link.label}
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
-          ))}
-        </div>
-      ) : null}
-    </article>
-  )
+import type { HostedProject, ProjectItem } from "@/types/projectsSectionTypes"
+
+function Technologies({ stack }: Readonly<{ stack: string[] }>) {
+	return (
+		<ul
+			aria-label="Technologies"
+			className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-muted-foreground"
+		>
+			{stack.map((name) => (
+				<li key={name}>{name}</li>
+			))}
+		</ul>
+	)
+}
+
+export function ProjectCard({ project }: Readonly<{ project: HostedProject }>) {
+	const { id, title, preview, repository } = project
+
+	return (
+		<article
+			id={id}
+			aria-labelledby={`${id}-title`}
+			className="grid grid-cols-1 grid-rows-[auto_1fr_auto] rounded-2xl border border-border bg-card transition-colors focus-within:border-primary hover:border-primary/40"
+		>
+			<a
+				href={preview.href}
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label={`${preview.label} for ${title} (opens in a new tab)`}
+				className="group col-start-1 row-span-3 row-start-1 grid grid-rows-subgrid rounded-2xl"
+			>
+				<div className="overflow-hidden rounded-t-2xl border-b border-border bg-muted">
+					<Image
+						src={preview.image}
+						alt={preview.alt}
+						width={1360}
+						height={850}
+						unoptimized
+						className="h-auto w-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.02]"
+					/>
+				</div>
+				<div className="flex flex-col gap-3 p-5 lg:p-6">
+					<p className="text-xs font-semibold tracking-wider text-primary uppercase">
+						{project.category} · {project.status}
+					</p>
+					<h3
+						id={`${id}-title`}
+						className="font-heading text-2xl leading-tight text-balance lg:text-[1.7rem]"
+					>
+						{title}
+					</h3>
+					<p className="text-sm leading-6 text-muted-foreground lg:text-base lg:leading-7">
+						{project.summary}
+					</p>
+					<div className="mt-auto pt-2">
+						<Technologies stack={project.techStack} />
+					</div>
+				</div>
+				<span className="mx-5 flex min-h-15 items-center gap-1.5 border-t border-border pr-28 text-sm font-bold text-primary group-hover:underline group-hover:underline-offset-4 lg:mx-6">
+					{preview.label}
+					<ArrowUpRight
+						className="size-4"
+						aria-hidden="true"
+					/>
+				</span>
+			</a>
+			{repository.private ? (
+				<span className="pointer-events-none col-start-1 row-start-3 mr-5 inline-flex items-center gap-1.5 justify-self-end text-xs text-muted-foreground lg:mr-6">
+					<LockKeyhole
+						className="size-3.5"
+						aria-hidden="true"
+					/>
+					Private repo
+				</span>
+			) : (
+				<a
+					href={repository.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`View source for ${title} on GitHub (opens in a new tab)`}
+					className="col-start-1 row-start-3 mr-5 inline-flex min-h-11 items-center gap-1.5 self-center justify-self-end text-xs font-semibold text-muted-foreground hover:text-primary lg:mr-6"
+				>
+					<Code2
+						className="size-4"
+						aria-hidden="true"
+					/>
+					View source
+				</a>
+			)}
+		</article>
+	)
+}
+
+export function ProjectSummary({
+	project,
+}: Readonly<{ project: ProjectItem }>) {
+	return (
+		<article
+			id={project.id}
+			className="grid content-start gap-3 border-t border-border pt-6"
+		>
+			<p className="text-xs font-semibold text-primary">
+				{project.category}
+			</p>
+			<h4 className="font-heading text-xl">{project.title}</h4>
+			<p className="text-sm leading-6 text-muted-foreground">
+				{project.summary}
+			</p>
+			<Technologies stack={project.techStack} />
+		</article>
+	)
 }
