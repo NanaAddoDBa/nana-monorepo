@@ -2,8 +2,13 @@ const source =
 	"https://raw.githubusercontent.com/NanaAddoDBa/nana-monorepo/refs/heads/portfolio-previews/"
 
 export type ProjectDetails = { summary: string; techStack: string[] }
-type PublishedCard = ProjectDetails & { version: string }
+export type PublishedCard = ProjectDetails & {
+	version: string
+	commit?: string
+}
 const versionPattern = /^[a-f0-9]{64}$/
+const commitPattern = /^[a-f0-9]{40}$/
+const gallery = "https://portfolio-deployments.nanaaddodba.workers.dev/gallery"
 
 export function validDetails(value: unknown): value is ProjectDetails {
 	if (!value || typeof value !== "object") return false
@@ -31,37 +36,48 @@ export async function publishedCards(
 	request: typeof fetch = fetch
 ): Promise<Map<string, PublishedCard>> {
 	const cards = new Map<string, PublishedCard>()
-	try {
-		// A short time window avoids a stale branch response after a publish.
-		const result = await request(
-			source + "cards.json?t=" + Math.floor(Date.now() / 30000),
-			{
-				signal: AbortSignal.timeout(2000),
+	for (const endpoint of [gallery, source + "cards.json"]) {
+		try {
+			const result = await request(endpoint, {
+				signal: AbortSignal.timeout(1500),
 				redirect: "error",
-				next: { revalidate: 30 },
-			}
-		)
-		if (!result.ok || Number(result.headers.get("content-length")) > 32_768)
-			return cards
-		const body = await result.text()
-		if (body.length > 32_768) return cards
-		for (const [key, item] of Object.entries(
-			JSON.parse(body) as Record<string, PublishedCard>
-		)) {
+				cache: "no-store",
+			})
 			if (
-				validDetails(item) &&
-				typeof item.version === "string" &&
-				versionPattern.test(item.version)
-			) {
-				cards.set("/images/projects/" + key + ".webp", {
-					summary: item.summary,
-					techStack: item.techStack,
-					version: item.version,
-				})
+				!result.ok ||
+				Number(result.headers.get("content-length")) > 32_768
+			)
+				continue
+			const body = await result.text()
+			if (body.length > 32_768) continue
+			const data = JSON.parse(body)
+			const commit = endpoint === gallery ? data.commit : undefined
+			if (
+				endpoint === gallery &&
+				(typeof commit !== "string" || !commitPattern.test(commit))
+			)
+				continue
+			const entries = commit ? data.cards : data
+			for (const [key, item] of Object.entries(
+				entries as Record<string, PublishedCard>
+			)) {
+				if (
+					validDetails(item) &&
+					typeof item.version === "string" &&
+					versionPattern.test(item.version)
+				) {
+					cards.set("/images/projects/" + key + ".webp", {
+						summary: item.summary,
+						techStack: item.techStack,
+						version: item.version,
+						commit,
+					})
+				}
 			}
+			if (cards.size) break
+		} catch {
+			// The asset branch backs up the receiver and the local catalog backs up both.
 		}
-	} catch {
-		// The catalog remains usable when the published manifest is unavailable.
 	}
 	return cards
 }
@@ -85,7 +101,8 @@ export async function servePreview(
 	filename: string,
 	images: string[],
 	request: typeof fetch = fetch,
-	version: string | null = null
+	version: string | null = null,
+	commit: string | null = null
 ) {
 	const fallback = images.find(
 		(image) => image === "/images/projects/" + filename
@@ -95,7 +112,14 @@ export async function servePreview(
 	try {
 		const tag =
 			version && versionPattern.test(version) ? "?v=" + version : ""
-		const response = await request(source + filename + tag, {
+		const address =
+			commit && commitPattern.test(commit)
+				? "https://raw.githubusercontent.com/NanaAddoDBa/nana-monorepo/" +
+					commit +
+					"/" +
+					filename
+				: source + filename + tag
+		const response = await request(address, {
 			signal: AbortSignal.timeout(3500),
 			redirect: "error",
 			next: { revalidate: 180 },

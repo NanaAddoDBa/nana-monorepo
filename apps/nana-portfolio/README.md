@@ -105,8 +105,14 @@ that produce no deployment event are picked up by the scheduled checks.
   images at its root and run the deployment check. A missing manifest marks
   every project for capture.
 - The website serves allowlisted images via `/api/project-previews/[file]`.
-  Each new image gets a versioned URL. The portfolio reads the published
-  gallery on page load with a 30-second cache window. An invalid or
+  After a successful push the publisher signs the public gallery and commit ID
+  with `PREVIEW_PUBLISH_KEY`. The receiver verifies it using its matching
+  `PUBLISH_KEY` and stores a single record in the `GALLERY` KV binding.
+  The portfolio reads that record on page load and fetches images by commit
+  to avoid the branch cache. Edge replication may take a minute. If the
+  receiver is offline or the record expires after two days, the portfolio
+  reads the asset branch directly. Nightly captures renew the record even
+  when no image changes. An invalid or
   unavailable file redirects to the bundled fallback. No app rebuild is needed.
 
 ### Project descriptions and technologies

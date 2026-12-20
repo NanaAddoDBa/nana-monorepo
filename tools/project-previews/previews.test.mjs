@@ -145,6 +145,23 @@ test("publishing only changes validated files, preserves other sites and skips d
 	const card = index.get(fixture[0])
 	assert.deepEqual(card.techStack, details.techStack)
 	assert.match(card.version, /^[a-f0-9]{64}$/)
+	const revision = "c".repeat(40)
+	const latest = await publishedCards(async () =>
+		Response.json({ commit: revision, cards: JSON.parse(first) }),
+	)
+	assert.equal(latest.get(fixture[0]).commit, revision)
+	const addresses = []
+	await servePreview(
+		"aventra.webp",
+		fixture,
+		async (url) => {
+			addresses.push(url)
+			return new Response(image)
+		},
+		card.version,
+		revision,
+	)
+	assert(addresses[0].endsWith("/" + revision + "/aventra.webp"))
 	await writeFile(
 		join(input, "cards.json"),
 		JSON.stringify({ aventra: { ...details, techStack: ["<script>"] } }),

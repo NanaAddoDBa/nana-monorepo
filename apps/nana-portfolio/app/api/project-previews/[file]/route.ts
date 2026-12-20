@@ -8,10 +8,6 @@ export async function GET(
 	{ params }: { params: Promise<{ file: string }> }
 ) {
 	const { file } = await params
-	return servePreview(
-		file,
-		images,
-		fetch,
-		new URL(request.url).searchParams.get("v")
-	)
+	const query = new URL(request.url).searchParams
+	return servePreview(file, images, fetch, query.get("v"), query.get("r"))
 }

@@ -2,7 +2,7 @@ import Image from "next/image"
 import { ArrowUpRight, Code2, LockKeyhole } from "lucide-react"
 
 import type { HostedProject, ProjectItem } from "@/types/projectsSectionTypes"
-import type { ProjectDetails } from "@/lib/projectPreviews"
+import type { PublishedCard } from "@/lib/projectPreviews"
 
 function Technologies({ stack }: Readonly<{ stack: string[] }>) {
 	return (
@@ -22,7 +22,7 @@ export function ProjectCard({
 	card,
 }: Readonly<{
 	project: HostedProject
-	card?: ProjectDetails & { version: string }
+	card?: PublishedCard
 }>) {
 	const { id, title, preview, repository } = project
 	const { summary, techStack } = card ?? project
@@ -46,7 +46,9 @@ export function ProjectCard({
 							preview.image.replace(
 								"/images/projects/",
 								"/api/project-previews/"
-							) + (card ? "?v=" + card.version : "")
+							) +
+							(card ? "?v=" + card.version : "") +
+							(card?.commit ? "&r=" + card.commit : "")
 						}
 						alt={preview.alt}
 						width={1360}
