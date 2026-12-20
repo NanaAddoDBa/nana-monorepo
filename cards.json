@@ -30,5 +30,14 @@
       "Tailwind CSS"
     ],
     "version": "b55479bcc6bf0fa260074b41ee73de4c60328a9981dbab9ec0de2b85967fced2"
+  },
+  "sales-support": {
+    "summary": "Explore how AI Sales & Customer Support handles a staff handoff when an automated reply is already in progress.",
+    "techStack": [
+      "React",
+      "TypeScript",
+      "Vite"
+    ],
+    "version": "4e0e4b38aa4f8b4f33380989b16e4a8ed96894555ab8a0b7f6fe19fadc864e9d"
   }
 }
