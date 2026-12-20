@@ -34,15 +34,15 @@
     "version": "13d2fd5070277dc617e9753eba764950187b86f1cc28d893ce1d0ad6532c69b7"
   },
   "my-flashcards": {
-    "summary": "Explore learning subjects and practice with interactive flashcards.",
+    "summary": "Learners reveal each answer and rate how well they remembered it. A spaced repetition scheduler brings difficult cards back sooner and increases the interval as recall improves.",
     "techStack": [
       "React",
+      "JavaScript",
       "Vite",
-      "Supabase",
-      "PostgreSQL",
-      "Tailwind CSS"
+      "Tailwind CSS",
+      "Motion"
     ],
-    "version": "38c8e256d6b9876b1dd6fead127f2ddf93c93830b954ab737d0f3c36cc0bf6ee"
+    "version": "e63fa31b1d9eb4cbbf4046e3399dc5ffe5257d6912b580c1bd58d62f01711dfd"
   },
   "sales-support": {
     "summary": "Take over a sample chat while an AI assistant drafts a reply to a shopper. The demo shows how staff can respond and hand the chat back without sending the outdated draft.",
