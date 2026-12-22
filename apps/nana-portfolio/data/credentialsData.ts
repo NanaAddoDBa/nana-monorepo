@@ -40,7 +40,6 @@ export const credentialsData: CredentialsData = {
 			id: "cypress-web-automation",
 			title: "Cypress: Web Automation Testing from Zero to Hero",
 			issuer: "Udemy",
-			issuedAt: "Aug 2024",
 		},
 		{
 			id: "react-complete-guide",

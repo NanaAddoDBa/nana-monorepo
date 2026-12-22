@@ -7,13 +7,15 @@ function createWhatsAppHref(phoneNumber: string) {
 	return `https://wa.me/${normalizedPhoneNumber}?text=${encodeURIComponent(whatsAppPrefilledMessage)}`
 }
 
+const germanyPhone = "+49 176 7490 9252"
+
 export const whatsAppContacts = [
 	{
 		id: "germany",
 		region: "Germany",
 		designation: "Primary",
-		phoneNumber: "+49 176 7490 9253",
-		href: createWhatsAppHref("+4917674909253"),
+		phoneNumber: germanyPhone,
+		href: createWhatsAppHref(germanyPhone),
 		ariaLabel:
 			"Message Nana Addo on WhatsApp using the primary Germany phone number.",
 	},

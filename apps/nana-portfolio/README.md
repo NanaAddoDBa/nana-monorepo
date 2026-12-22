@@ -55,8 +55,9 @@ The two current English PDFs are bundled at:
 
 Update `data/cvDocumentsData.ts` when changing those paths. CV selection is
 role-based; legacy `NEXT_PUBLIC_CV_EN_*` and `NEXT_PUBLIC_CV_DE_*` environment
-variables no longer override these downloads. Older document files remain
-available for existing bookmarks, but are not offered in the interface.
+variables no longer override these downloads. Both old software engineering
+CV URLs redirect to `/#cv`, where visitors can choose a current English PDF.
+Keep only the two current CVs in `public/documents/`.
 
 ## Project previews
 
