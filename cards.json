@@ -10,7 +10,7 @@
       "Tailwind CSS",
       "Zod"
     ],
-    "version": "21b17c7c16864d9801223698e2bbc73b1570f3c5d334a96fcb97e909fe94520c"
+    "version": "4b30d985a667ea8ea00c4adabbe7460af1e118a7efa54300bbc45860948c79eb"
   },
   "aventra": {
     "summary": "Filter a sample rental fleet by location, transmission and daily rate. Save vehicles for later. Estimate the cost for your dates and prepare an enquiry for the rental team.",
@@ -48,7 +48,7 @@
       "Motion",
       "React Router"
     ],
-    "version": "1d8d7dc62295669382d1ffb25e04bb9eb5eeee495699a67aebb7c1c44276b84f"
+    "version": "c3239c3f1bff211de6472faa0897ec2e8b317e09cceb9f1771173e11ad8eb9fc"
   },
   "sales-support": {
     "summary": "Take over a sample support chat while an AI assistant drafts a reply to a shopper. See how a staff reply blocks the pending draft. Hand the chat back without sending the old message.",
