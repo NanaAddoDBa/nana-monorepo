@@ -10,8 +10,19 @@ export const projectsData: ProjectsData = {
 			status: "Client website",
 			featured: true,
 			summary:
-				"Viewers can search episodes and short clips. I built an editor so the team can publish stories and change images without a developer.",
-			techStack: ["React", "TypeScript", "NestJS", "Firebase"],
+				"Search interviews and Shorts from The Vee Show GH. Viewers can send stories and questions to the host. Editors review submissions and publish articles in a private studio.",
+			techStack: [
+				"React",
+				"TypeScript",
+				"NestJS",
+				"Firestore",
+				"YouTube Data API",
+				"remotion",
+				"sharp",
+				"React Router",
+				"Framer Motion",
+				"Tailwind CSS",
+			],
 			preview: {
 				href: "https://veeshowgh.com/",
 				label: "Visit website",
@@ -27,8 +38,16 @@ export const projectsData: ProjectsData = {
 			status: "Development preview",
 			featured: true,
 			summary:
-				"A Ghanaian skincare storefront where shoppers can explore ingredients, pair body butters with fragrances and estimate delivery costs.",
-			techStack: ["Next.js", "TypeScript", "Blender", "GSAP"],
+				"Explore the botanical ingredients in a Ghanaian skincare range. Build a body care routine and save products for later. A simulated checkout estimates delivery fees by region. Shoppers can also browse the catalogue by preference.",
+			techStack: [
+				"Next.js",
+				"React",
+				"TypeScript",
+				"GSAP",
+				"Firebase Hosting",
+				"Tailwind CSS",
+				"Zod",
+			],
 			preview: {
 				href: "https://ahoofe-nkuto-dev.web.app/",
 				label: "Open preview",
@@ -44,8 +63,15 @@ export const projectsData: ProjectsData = {
 			status: "Web app",
 			featured: true,
 			summary:
-				"Study a deck one card at a time, reveal the answer and rate your recall. The app uses that rating to schedule your next review.",
-			techStack: ["React", "Vite", "Supabase", "PostgreSQL"],
+				"Study a deck one card at a time and rate each answer. Spaced repetition brings difficult cards back sooner. Review past sessions in your study history.",
+			techStack: [
+				"React",
+				"JavaScript",
+				"Vite",
+				"Tailwind CSS",
+				"Motion",
+				"React Router",
+			],
 			preview: {
 				href: "https://my-flashcards-aebiomb2jq-ey.a.run.app/",
 				label: "Open app",
@@ -62,8 +88,18 @@ export const projectsData: ProjectsData = {
 			featured: true,
 			source: "github",
 			summary:
-				"Track spending, compare expenses with monthly budgets and set savings goals. The demo keeps sample transactions in your browser.",
-			techStack: ["React", "TypeScript", "NestJS", "Prisma"],
+				"Use sample transactions in your browser to track cash flow, compare spending with budgets, and follow savings goals. The full app also supports read-only bank imports.",
+			techStack: [
+				"React",
+				"TypeScript",
+				"NestJS",
+				"Prisma",
+				"PostgreSQL",
+				"helmet",
+				"rxjs",
+				"D3.js",
+				"Tailwind CSS",
+			],
 			preview: {
 				href: "https://nanaaddodba.github.io/Mobile-expence-tracker/",
 				label: "Explore demo",
@@ -83,8 +119,8 @@ export const projectsData: ProjectsData = {
 			featured: true,
 			source: "github",
 			summary:
-				"Step into a sample chat while an AI assistant is drafting a reply. See what happens to the pending message when a staff member takes over.",
-			techStack: ["React", "TypeScript", "Vite"],
+				"Take over a sample support chat while an AI assistant drafts a reply to a shopper. See how a staff reply blocks the pending draft. Hand the chat back without sending the old message.",
+			techStack: ["JavaScript", "HTML", "CSS", "SVG"],
 			preview: {
 				href: "https://nanaaddodba.github.io/AI-Sales-Customer-Support-SaaS/",
 				label: "Try the handoff",
@@ -93,7 +129,7 @@ export const projectsData: ProjectsData = {
 			},
 			repository: {
 				private: false,
-				href: "https://github.com/NanaAddoDBa/AI-Sales-Customer-Support-SaaS",
+				href: "https://github.com/NanaAddoDBa/AI-Sales-Customer-Support-SaaS/tree/gh-pages",
 			},
 		},
 		{
@@ -104,8 +140,14 @@ export const projectsData: ProjectsData = {
 			featured: true,
 			source: "github",
 			summary:
-				"Compare sample rental cars by location, daily rate and transmission. Save favourites and prepare an enquiry for your travel dates.",
-			techStack: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+				"Filter a sample rental fleet by location, transmission and daily rate. Save vehicles for later. Estimate the cost for your dates and prepare an enquiry for the rental team.",
+			techStack: [
+				"React",
+				"TypeScript",
+				"React Router",
+				"Tailwind CSS",
+				"Vite",
+			],
 			preview: {
 				href: "https://nanaaddodba.github.io/rent-car-react/",
 				label: "Explore demo",
@@ -121,10 +163,10 @@ export const projectsData: ProjectsData = {
 	additional: [
 		{
 			id: "guided-scratch-tutor",
-			title: "Guided AI Tutor for Scratch",
+			title: "Guided Agentic AI Tutor for Scratch",
 			category: "Master’s thesis in progress · University of Passau",
 			summary:
-				"The tutor asks guiding questions and tests suggested edits in a separate copy of the learner’s project. Learners decide which changes to apply. The implementation has 102 tests across 10 suites.",
+				"The tutor asks guiding questions and tests suggested edits in a separate copy of the learner’s project. Learners decide which changes to apply. I verified the prototype with 102 tests across 10 suites.",
 			techStack: ["React", "LitterBox", "Whisker", "Docker Compose"],
 		},
 		{
