@@ -8,14 +8,14 @@ export const workExperienceData: WorkExperienceData = {
 		{
 			id: "freelance-software-engineer",
 			role: "Freelance Software Engineer",
-			company: "Vee Show GH & Ahoofe Nkuto",
+			company: "The Vee Show GH & Ahoofe Nkuto",
 			location: "Remote",
 			period: "Apr 2026 – Present",
 			summary:
-				"I plan releases with clients, demonstrate working features and use their feedback to decide what to ship next.",
+				"I plan milestones with clients, demo working features and use GitHub Actions to test builds before release.",
 			responsibilities: [
-				"Built and deployed Vee Show GH with a searchable episode library and an editor that lets the team update content and images independently.",
-				"I’m building Ahoofe Nkuto’s skincare storefront with ingredient filters, fragrance selection, a persistent cart and regional delivery estimates.",
+				"Built and deployed The Vee Show GH with searchable episodes and short clips. The editorial team can publish stories and update images independently.",
+				"I’m building Ahoofe Nkuto’s skincare storefront. The development preview includes ingredient filters, fragrance selection, a persistent cart and simulated checkout with regional delivery estimates.",
 				"Created 3D product visuals in Blender and animated the storefront with GSAP.",
 			],
 			skills: [
@@ -38,7 +38,7 @@ export const workExperienceData: WorkExperienceData = {
 			summary:
 				"I built tools for programme matching, volunteer onboarding and internship contracts.",
 			responsibilities: [
-				"Turned a recruitment form with over 20 fields into a three-step mobile flow for recommendations and consultation bookings. Completion rose from 25% to 65% and sign-up time fell from five minutes to 45 seconds.",
+				"Replaced a 20+ field recruitment form with three mobile steps. Completion rose from 25% to 65%, sign-up time fell from five minutes to 45 seconds and the page scored 99/100 for mobile performance in Lighthouse.",
 				"Built a knowledge assistant that cites individual handbook pages. It scored 92% for faithfulness on a 30-question benchmark and reduced repeat enquiries to team leaders by 70%.",
 				"Replaced manual Word editing with versioned contract templates and a live PDF preview. Staff could generate a personalised contract in seconds.",
 			],
@@ -59,7 +59,7 @@ export const workExperienceData: WorkExperienceData = {
 			location: "Accra, Ghana",
 			period: "Jan 2021 – Jan 2024",
 			summary:
-				"I built catalogue and inventory tools for more than 50 vendors on a marketplace with over 1,000 daily active users.",
+				"I built catalogue and inventory tools for 50+ vendors on a marketplace with 1,000+ daily active users.",
 			responsibilities: [
 				"Connected React forms to REST APIs so vendors could manage stock, pricing, product variants and personalisation.",
 				"Gave each shop a shareable storefront and added search across the marketplace.",
@@ -90,7 +90,7 @@ export const workExperienceData: WorkExperienceData = {
 			location: "Ghana",
 			period: "Jun 2018 – Sep 2018",
 			summary:
-				"I built a dashboard that processed daily loan records from CSV files in the browser.",
+				"I built a read-only Portfolio-at-Risk dashboard that processed end-of-day banking CSV files in the browser.",
 			responsibilities: [
 				"Branch managers could filter arrears at 30, 60 and 90 days and export collection lists without direct access to the banking database.",
 			],
