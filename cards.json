@@ -10,7 +10,7 @@
       "Tailwind CSS",
       "Zod"
     ],
-    "version": "4b30d985a667ea8ea00c4adabbe7460af1e118a7efa54300bbc45860948c79eb"
+    "version": "21b17c7c16864d9801223698e2bbc73b1570f3c5d334a96fcb97e909fe94520c"
   },
   "aventra": {
     "summary": "Filter a sample rental fleet by location, transmission and daily rate. Save vehicles for later. Estimate the cost for your dates and prepare an enquiry for the rental team.",
@@ -36,7 +36,7 @@
       "D3.js",
       "Tailwind CSS"
     ],
-    "version": "13d2fd5070277dc617e9753eba764950187b86f1cc28d893ce1d0ad6532c69b7"
+    "version": "2ecfc879e934aab145a02a1783a96e9f7ea9fdf1ab8d0142509d4565076a7290"
   },
   "my-flashcards": {
     "summary": "Study a deck one card at a time and rate each answer. Spaced repetition brings difficult cards back sooner. Review past sessions in your study history.",
@@ -48,7 +48,7 @@
       "Motion",
       "React Router"
     ],
-    "version": "c3239c3f1bff211de6472faa0897ec2e8b317e09cceb9f1771173e11ad8eb9fc"
+    "version": "a49dd15acbc4b0ac11a06bc863edd3dda9afdd3749068cf87900142a02d151c0"
   },
   "sales-support": {
     "summary": "Take over a sample support chat while an AI assistant drafts a reply to a shopper. See how a staff reply blocks the pending draft. Hand the chat back without sending the old message.",
