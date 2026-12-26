@@ -36,7 +36,7 @@
       "D3.js",
       "Tailwind CSS"
     ],
-    "version": "13d2fd5070277dc617e9753eba764950187b86f1cc28d893ce1d0ad6532c69b7"
+    "version": "2ecfc879e934aab145a02a1783a96e9f7ea9fdf1ab8d0142509d4565076a7290"
   },
   "my-flashcards": {
     "summary": "Study a deck one card at a time and rate each answer. Spaced repetition brings difficult cards back sooner. Review past sessions in your study history.",
@@ -48,7 +48,7 @@
       "Motion",
       "React Router"
     ],
-    "version": "a5709f52feccd4cfa01910e7bad9bc885e5a1bd4b2c26b526d50fd55c206eeba"
+    "version": "76171a83dc637aafc12e001747112494c396ca0bf18fa9457ab1397eb371090f"
   },
   "sales-support": {
     "summary": "Take over a sample support chat while an AI assistant drafts a reply to a shopper. See how a staff reply blocks the pending draft. Hand the chat back without sending the old message.",
