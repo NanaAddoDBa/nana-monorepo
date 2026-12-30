@@ -1,6 +1,6 @@
 {
   "ahoofe-nkuto": {
-    "summary": "Explore the botanical ingredients in a Ghanaian skincare range. Build a body care routine and save products for later. A simulated checkout estimates delivery fees by region. Shoppers can also browse the catalogue by preference.",
+    "summary": "Explore the botanical ingredients in a Ghanaian skincare range. Build a body care routine and save products for later. Shoppers can also browse the catalogue by preference. Try “Browse all products”.",
     "techStack": [
       "Next.js",
       "React",
@@ -10,7 +10,7 @@
       "Tailwind CSS",
       "Zod"
     ],
-    "version": "21b17c7c16864d9801223698e2bbc73b1570f3c5d334a96fcb97e909fe94520c"
+    "version": "a3592728f6ceee69d12985a6da3817c210734b9faf99c1aa01f5f6b40254eed9"
   },
   "aventra": {
     "summary": "Filter a sample rental fleet by location, transmission and daily rate. Save vehicles for later. Estimate the cost for your dates and prepare an enquiry for the rental team.",
@@ -48,7 +48,7 @@
       "Motion",
       "React Router"
     ],
-    "version": "fe42b6d612a34c6ea15a5fd77f3681c2a5cbc84ebc8f37fdad6c87b3cd37cec1"
+    "version": "845392b1cf1593fd4b3461ae37024879917a2a1b621c91d4c76efc71d626b57f"
   },
   "sales-support": {
     "summary": "Take over a sample support chat while an AI assistant drafts a reply to a shopper. See how a staff reply blocks the pending draft. Hand the chat back without sending the old message.",
